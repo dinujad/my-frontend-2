@@ -6,6 +6,7 @@ import { useQuoteCartStore, type QuoteCartItem } from "@/stores/quote-cart-store
 import { useToast } from "@/components/ui/ToastProvider";
 import { clsx } from "clsx";
 import { catalogImageSrc, onCatalogImageError } from "@/lib/media-url";
+import { trackGenerateLead } from "@/lib/analytics";
 
 // ── Types ──────────────────────────────────────────────────────────────────
 interface ProductSuggestion {
@@ -380,6 +381,9 @@ export default function QuotePage() {
 
       const data = await res.json();
       clearCart();
+      // GA4 generate_lead — only here, after the API has confirmed the
+      // request was created (request_number returned), never on click.
+      trackGenerateLead({ method: "quote_form", item_count: items.length });
       setSuccess(data.request_number);
     } catch {
       showToast("Network error. Please try again.", "error");

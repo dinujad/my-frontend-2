@@ -6,6 +6,7 @@ import Link from "next/link";
 import type { BlogPost } from "@/lib/blog-posts";
 import { formatBlogDate, getReadingTime } from "@/lib/blog-posts";
 import { prepareBlogHtml, type TocItem } from "@/lib/blog-html";
+import BlogProductClickTracker from "@/components/blog/BlogProductClickTracker";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://printworks.lk";
 
@@ -224,7 +225,8 @@ export function BlogArticle({ post }: { post: BlogPost }) {
 
         <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_280px]">
           <div className="min-w-0">
-            <article className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8 lg:p-12">
+            <article data-blog-article className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8 lg:p-12">
+              <BlogProductClickTracker />
               {toc.length >= 2 ? (
                 <div className="mb-8 lg:hidden">
                   <TableOfContents toc={toc} />

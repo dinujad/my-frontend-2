@@ -15,6 +15,7 @@ import { usePathname } from "next/navigation";
 import { getAllCategories, type CategoryItem } from "@/lib/products-data";
 import { useAuthStore } from "@/stores/auth-store";
 import { HeaderSearchBar } from "@/components/layout/HeaderSearchBar";
+import { trackContactClick } from "@/lib/analytics";
 import { SocialIconLinks } from "@/components/layout/SocialIconLinks";
 import { DepartmentsMegaMenu } from "@/components/layout/DepartmentsMegaMenu";
 import { POLICY_LINKS } from "@/lib/policies";
@@ -466,6 +467,7 @@ export function Header() {
                 href="https://wa.me/94706668885"
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackContactClick("whatsapp", "header")}
                 title="WhatsApp (text only)"
                 aria-label="WhatsApp (text only), 070 666 8885"
                 className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-gray-50 px-2.5 text-sm font-semibold text-gray-800 transition-colors hover:bg-green-50 hover:text-green-800"
@@ -625,6 +627,7 @@ export function Header() {
                 href="https://wa.me/94706668885"
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackContactClick("whatsapp", "header_menu")}
                 className="flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-gray-800 hover:bg-gray-100"
               >
                 <svg className="h-4 w-4 text-[#25D366]" fill="currentColor" viewBox="0 0 24 24" aria-hidden>
