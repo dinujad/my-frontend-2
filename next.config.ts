@@ -54,6 +54,16 @@ const nextConfig: NextConfig = {
         destination: "/product/acrylic-donation-box-built-in-lock-series",
         permanent: true,
       },
+      // Batch 03 SEO 2026-11-29: stale sitemap URL. The API catalog still
+      // returns a legacy "uv-printing-on-glass" record whose product page
+      // 404s; the live product is the glass-ceramic slug. Redirect the stale
+      // URL permanently and exclude it from the sitemap (see sitemap.ts)
+      // until the stale backend record is removed.
+      {
+        source: "/product/uv-printing-on-glass",
+        destination: "/product/uv-printing-on-glass-ceramic",
+        permanent: true,
+      },
       {
         source: "/business-stationery/pvc-id-cards-office-id-printing",
         destination: "/product-category/pvc-card-printing",

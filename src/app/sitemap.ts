@@ -35,7 +35,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     };
   });
 
-  const prodSlugs = [...new Set(products.map((p) => p.slug))];
+  // Batch 03 SEO 2026-11-29: the API catalog still returns a legacy
+  // "uv-printing-on-glass" record whose page 404s (the live product is
+  // "uv-printing-on-glass-ceramic"). Never advertise it in the sitemap;
+  // next.config.ts permanently redirects it to the live product. Remove
+  // this exclusion once the stale backend record is deleted.
+  const STALE_PRODUCT_SLUGS = new Set(["uv-printing-on-glass"]);
+  const prodSlugs = [...new Set(products.map((p) => p.slug))].filter(
+    (slug) => !STALE_PRODUCT_SLUGS.has(slug)
+  );
   const productPages: MetadataRoute.Sitemap = prodSlugs.map((slug) => {
     const prod = products.find((p) => p.slug === slug);
     return {
