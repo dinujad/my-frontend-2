@@ -53,6 +53,37 @@ export interface PendingPurchase {
   items: Ga4Item[];
 }
 
+// Batch 03 SEO (2026-11-29): lead and contact events. The ecommerce events
+// (view_item, add_to_cart, begin_checkout, purchase) already fire from the
+// product page, cart store and checkout. These helpers cover the remaining
+// conversion surfaces. No PII is ever sent as an event parameter — only the
+// contact method, the UI location and product identifiers.
+
+export function trackContactClick(
+  method: "whatsapp" | "phone",
+  location: string
+): void {
+  trackGa4Event(method === "whatsapp" ? "whatsapp_click" : "phone_click", {
+    location,
+  });
+}
+
+export function trackGenerateLead(params: {
+  method: string;
+  item_count?: number;
+}): void {
+  // Fire ONLY after the lead is confirmed created (e.g. the quote API has
+  // returned a request number) — never on a bare button click.
+  trackGa4Event("generate_lead", params);
+}
+
+export function trackListItemClick(
+  eventName: "price_list_product_click" | "blog_product_click",
+  item: { item_id: string; item_name: string }
+): void {
+  trackGa4Event(eventName, { items: [item] });
+}
+
 export function trackPurchase(p: PendingPurchase): void {
   trackGa4Event("purchase", {
     transaction_id: p.transaction_id,

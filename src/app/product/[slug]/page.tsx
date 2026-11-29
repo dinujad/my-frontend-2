@@ -100,15 +100,14 @@ function buildProductSchema(product: ProductItem): object | null {
   const priceValue = product.numericPrice;
   const rs = product.review_summary;
 
-  // Quote-only products with no price AND no reviews carry none of the
-  // fields Google requires for Product rich results (offers / review /
-  // aggregateRating). Emitting the block anyway makes GSC flag the product
-  // as invalid, so emit no Product schema at all for those pages. As soon
-  // as a price or an approved review exists, the schema returns.
-  if (!(priceValue > 0) && !(rs && rs.count > 0)) {
-    return null;
-  }
-
+  // Batch 03 SEO (2026-11-29): emit the Product entity for EVERY product,
+  // including quote-only ones. A Product block without offers is valid
+  // schema.org — offers is only required for price rich-result eligibility,
+  // not for the entity itself — and it gives search engines the product's
+  // name, image, SKU, brand and category on pages that previously carried
+  // no Product data at all (32 quote-only products). Rules stay strict:
+  // offers appears ONLY when a real price exists (never invent a price,
+  // never emit price 0), and aggregateRating only from real reviews.
   return {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -117,6 +116,7 @@ function buildProductSchema(product: ProductItem): object | null {
     description: product.description || product.short_description || product.title,
     ...(imageUrl ? { image: imageUrl } : {}),
     sku: product.sku,
+    ...(product.category ? { category: product.category } : {}),
     brand: {
       "@type": "Brand",
       name: "Print Works.LK",
