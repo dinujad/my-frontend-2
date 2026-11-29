@@ -97,7 +97,7 @@ export function Footer() {
 
                     {/* Column 2: Quick Links (Takes up 2 cols on lg) */}
                     <div className="lg:col-span-2 flex flex-col space-y-6">
-                        <h4 className="text-sm font-bold tracking-widest uppercase text-brand-red">Quick Links</h4>
+                        <p className="text-sm font-bold tracking-widest uppercase text-brand-red">Quick Links</p>
                         <nav className="flex flex-col space-y-3 text-sm font-light text-gray-400">
                             <Link href="/products" className="hover:text-white transition-colors w-fit">All Products</Link>
                             <Link href="/printing-price-list" className="hover:text-white transition-colors w-fit">Printing Price List</Link>
@@ -111,7 +111,7 @@ export function Footer() {
 
                     {/* Column: Our Policies */}
                     <div className="lg:col-span-2 flex flex-col space-y-6">
-                        <h4 className="text-sm font-bold tracking-widest uppercase text-brand-red">Our Policies</h4>
+                        <p className="text-sm font-bold tracking-widest uppercase text-brand-red">Our Policies</p>
                         <nav className="flex flex-col space-y-3 text-sm font-light text-gray-400">
                             {POLICY_LINKS.map((item) => (
                                 <Link
@@ -127,7 +127,7 @@ export function Footer() {
 
                     {/* Column 3: Contact (Takes up 2 cols on lg) */}
                     <div className="lg:col-span-2 flex flex-col space-y-6">
-                        <h4 className="text-sm font-bold tracking-widest uppercase text-brand-red">Get In Touch</h4>
+                        <p className="text-sm font-bold tracking-widest uppercase text-brand-red">Get In Touch</p>
                         <div className="text-sm font-light text-gray-400 space-y-3">
                             <p className="flex items-start gap-3">
                                 <svg className="mt-0.5 h-4 w-4 shrink-0 text-brand-red" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden>
@@ -172,7 +172,7 @@ export function Footer() {
 
                     {/* Column 4: Location Map (Takes up 3 cols on lg) */}
                     <div className="lg:col-span-3 flex flex-col space-y-4 md:h-full lg:h-56 min-h-[220px]">
-                        <h4 className="text-sm font-bold tracking-widest uppercase text-brand-red">Location</h4>
+                        <p className="text-sm font-bold tracking-widest uppercase text-brand-red">Location</p>
                         <p className="text-sm font-light leading-relaxed text-gray-400">
                           <a
                             href={PRINTWORKS_MAP_LINK}

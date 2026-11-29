@@ -825,7 +825,7 @@ export default function ProductInteractive({ product }: { product: ProductItem }
             <div className="rounded-2xl border border-gray-200/90 bg-white shadow-[0_8px_30px_-12px_rgba(15,23,42,0.15)]">
               <div className="flex items-center gap-2 border-b border-gray-100 bg-gradient-to-r from-slate-50 via-white to-slate-50/80 px-4 py-3 sm:px-5 sm:py-3.5">
                 <i className="bi bi-tags-fill text-brand-red" aria-hidden />
-                <h3 className="text-sm font-bold text-gray-900">Volume pricing</h3>
+                <p className="text-sm font-bold text-gray-900">Volume pricing</p>
               </div>
               <div className="-mx-px overflow-x-auto overscroll-x-contain px-2 pb-2 pt-0 sm:px-0 sm:pb-0">
                 <table className="w-full min-w-[300px] text-left text-sm sm:min-w-[280px]">
@@ -913,7 +913,7 @@ export default function ProductInteractive({ product }: { product: ProductItem }
                       {customizationSatisfied ? "✓" : ""}
                     </span>
                     <div className="min-w-0">
-                      <h3 className="text-sm font-bold text-gray-900">{sectionTitle}</h3>
+                      <p className="text-sm font-bold text-gray-900">{sectionTitle}</p>
                       {customizationFee > 0 ? (
                         <p className="mt-1 text-sm font-semibold text-brand-red">
                           + {fmtRs(customizationFee)} per item · total is added at checkout
@@ -984,12 +984,12 @@ export default function ProductInteractive({ product }: { product: ProductItem }
             ) : (
               <section className="overflow-hidden rounded-2xl border border-gray-200/90 bg-white shadow-[0_4px_20px_-8px_rgba(15,23,42,0.1)]">
                 <div className="border-b border-gray-100 bg-gray-50/80 px-5 py-3.5">
-                  <h3 className="text-sm font-bold text-gray-900">
+                  <p className="text-sm font-bold text-gray-900">
                     {sectionTitle}
                     {(String(custSettings?.is_required) === "1" || custSettings?.is_required === true) && (
                       <span className="ml-2 text-xs font-semibold text-brand-red">(Required)</span>
                     )}
-                  </h3>
+                  </p>
                   {customizationFee > 0 && (
                     <p className="mt-1 text-xs font-semibold text-brand-red">
                       + {fmtRs(customizationFee)} handling fee per item
