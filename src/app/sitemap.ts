@@ -16,6 +16,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/career`, changeFrequency: "weekly", priority: 0.65 },
     { url: `${base}/contact`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${base}/blog`, changeFrequency: "weekly", priority: 0.7 },
+    // Batch 03 D10 (2026-11-29): the price list page built in this change.
+    { url: `${base}/printing-price-list`, changeFrequency: "weekly", priority: 0.8 },
     // NOTE: /faq intentionally omitted — the route does not exist (404).
     // Re-add here only if an FAQ page (with FAQPage schema) is restored.
   ];
