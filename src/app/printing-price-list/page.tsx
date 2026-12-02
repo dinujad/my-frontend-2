@@ -130,13 +130,6 @@ export default async function PrintingPriceListPage() {
     });
   }
 
-  const updatedLabel = new Date().toLocaleDateString("en-GB", {
-    timeZone: "Asia/Colombo",
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
-
   return (
     <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:py-12" data-price-list>
       <PriceListTracker />
@@ -170,7 +163,7 @@ export default async function PrintingPriceListPage() {
           never publish a price we cannot honour, and we never show Rs 0.00
           placeholders.
         </p>
-        <p className="text-sm text-gray-500">Last updated: {updatedLabel}</p>
+        <p className="text-sm text-gray-500">Prices on this page are read live from our product database, so they always match the price on each product page.</p>
       </div>
 
       {groups
