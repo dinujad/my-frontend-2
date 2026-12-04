@@ -32,18 +32,39 @@ function DescriptionTab({ description }: { description: string }) {
   const contentId = useId();
   const text = description.trim();
   const needsToggle = text.length > 500 || text.split("\n").length > 8;
+  // Descriptions are entered by the site admin. When a description contains
+  // HTML markup, render it as rich text so headings, paragraphs and lists
+  // display properly; otherwise keep the plain-text rendering (line breaks
+  // preserved) that existing descriptions rely on.
+  const isHtml = /<\/?(p|h[1-6]|ul|ol|li|strong|em|b|i|br|a|blockquote)\b[^>]*>/i.test(text);
 
   return (
     <div>
-      <div
-        id={contentId}
-        className={clsx(
-          "text-[15px] leading-[1.8] text-gray-600 whitespace-pre-wrap",
-          !expanded && needsToggle && "line-clamp-[8]"
-        )}
-      >
-        {text}
-      </div>
+      {isHtml ? (
+        <div
+          id={contentId}
+          className={clsx(
+            "text-[15px] leading-[1.8] text-gray-600",
+            "[&_h2]:mt-7 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:leading-snug [&_h2]:text-gray-900",
+            "[&_h3]:mt-5 [&_h3]:text-base [&_h3]:font-bold [&_h3]:text-gray-900",
+            "[&_h4]:mt-4 [&_h4]:text-[15px] [&_h4]:font-bold [&_h4]:text-gray-900",
+            "[&_p]:mt-3 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:mt-3 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:mt-1",
+            "[&_a]:font-semibold [&_a]:text-brand-red [&_a]:underline",
+            !expanded && needsToggle && "line-clamp-[8]"
+          )}
+          dangerouslySetInnerHTML={{ __html: text }}
+        />
+      ) : (
+        <div
+          id={contentId}
+          className={clsx(
+            "text-[15px] leading-[1.8] text-gray-600 whitespace-pre-wrap",
+            !expanded && needsToggle && "line-clamp-[8]"
+          )}
+        >
+          {text}
+        </div>
+      )}
       {needsToggle ? (
         <button
           type="button"
