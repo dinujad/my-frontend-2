@@ -18,6 +18,7 @@ import { HeaderSearchBar } from "@/components/layout/HeaderSearchBar";
 import { SocialIconLinks } from "@/components/layout/SocialIconLinks";
 import { DepartmentsMegaMenu } from "@/components/layout/DepartmentsMegaMenu";
 import { POLICY_LINKS } from "@/lib/policies";
+import { CHRISTMAS_PATH, getChristmasSeason } from "@/lib/christmas-season";
 import styles from "./Header.module.css";
 
 const navLinks = [
@@ -145,6 +146,19 @@ export function Header() {
   const isPolicyPage = POLICY_LINKS.some((p) => pathname === p.href);
   const [departments, setDepartments] = useState<CategoryItem[]>([]);
   const departmentsNavRef = useRef<HTMLDivElement>(null);
+  /** Menu label while Admin → Christmas Season is on; null hides the menu item. */
+  const [christmasLabel, setChristmasLabel] = useState<string | null>(null);
+  const isChristmasPage = pathname === CHRISTMAS_PATH;
+
+  useEffect(() => {
+    let cancelled = false;
+    getChristmasSeason().then((season) => {
+      if (!cancelled) setChristmasLabel(season.enabled ? season.menu_label : null);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // Department list (names + slugs) from backend API so adding a new category
   // in admin automatically shows up in the header menu on next page load.
@@ -423,6 +437,18 @@ export function Header() {
                   </li>
                 );
               })}
+              {christmasLabel && (
+                <li>
+                  <Link
+                    href={CHRISTMAS_PATH}
+                    className={`${styles.xmasLink} ${isChristmasPage ? styles.xmasLinkActive : ""}`}
+                    aria-current={isChristmasPage ? "page" : undefined}
+                  >
+                    <span aria-hidden="true" className={styles.xmasIcon}>🎄</span>
+                    {christmasLabel}
+                  </Link>
+                </li>
+              )}
               <li
                 className="relative"
                 onMouseEnter={() => setPoliciesOpen(true)}
@@ -557,6 +583,17 @@ export function Header() {
             )}
           </div>
 
+          {christmasLabel && (
+            <Link
+              href={CHRISTMAS_PATH}
+              onClick={() => setMenuOpen(false)}
+              className={`${styles.xmasLink} ${styles.xmasLinkMobile} ${isChristmasPage ? styles.xmasLinkActive : ""}`}
+              aria-current={isChristmasPage ? "page" : undefined}
+            >
+              <span aria-hidden="true" className={styles.xmasIcon}>🎄</span>
+              {christmasLabel}
+            </Link>
+          )}
           {navLinks.map((item) => {
             const active = isNavLinkActive(item.href, pathname);
             return (
