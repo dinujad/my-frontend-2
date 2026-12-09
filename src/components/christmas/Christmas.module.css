@@ -208,6 +208,7 @@
 /* ---------- Slider ---------- */
 .track {
   display: flex;
+  justify-content: safe center;
   gap: 1rem;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
@@ -335,6 +336,140 @@
   transform: translateX(-120%);
 }
 
+/* ================================================================
+   Home variant: storefront palette (white, soft pink, brand red #FF1F40)
+   ================================================================ */
+.frameHome {
+  padding: 3px;
+  border-radius: 24px;
+  box-shadow: 0 24px 50px -30px rgb(255 31 64 / 45%), 0 2px 10px -4px rgb(0 0 0 / 8%);
+}
+
+.frameHome::before {
+  background: conic-gradient(
+    #ff1f40, #ffd0d8, #ffffff, #ff1f40, #be0029, #ffd0d8, #ffffff, #ff1f40
+  );
+}
+
+.frameHome::after {
+  background: repeating-linear-gradient(45deg, rgb(255 255 255 / 85%) 0 7px, transparent 7px 16px);
+  mix-blend-mode: normal;
+  opacity: 0.55;
+}
+
+.panelHome {
+  border-radius: 21px;
+  background:
+    radial-gradient(ellipse at 10% 0%, rgb(255 31 64 / 9%), transparent 50%),
+    radial-gradient(ellipse at 90% 100%, rgb(255 31 64 / 8%), transparent 55%),
+    radial-gradient(ellipse at 85% 5%, rgb(245 179 1 / 10%), transparent 40%),
+    linear-gradient(135deg, #ffffff 0%, #fff6f7 40%, #ffffff 70%, #fff1f3 100%);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 220% 220%;
+}
+
+.panelHome .lights::before {
+  border-bottom-color: rgb(98 98 98 / 45%);
+}
+
+.flakeHome {
+  color: #ff1f40;
+  opacity: 0.22;
+  text-shadow: none;
+}
+
+.sparkleHome {
+  background: #f5b301;
+  opacity: 0.55;
+}
+
+.ornamentRed {
+  background: radial-gradient(circle at 35% 30%, #ff8a9c, #ff1f40 55%, #8f001f);
+}
+
+.ornamentGold {
+  background: radial-gradient(circle at 35% 30%, #fff1b3, #f5b301 55%, #9a6b00);
+}
+
+.ornamentSilver {
+  background: radial-gradient(circle at 35% 30%, #ffffff, #d4d7dd 55%, #8a8f99);
+}
+
+.panelHome .ornament::before {
+  background: rgb(98 98 98 / 50%);
+}
+
+.eyebrowHome {
+  border-color: rgb(255 31 64 / 20%);
+  background: rgb(255 31 64 / 7%);
+  color: #ff1f40;
+  backdrop-filter: none;
+}
+
+.titleHome {
+  color: #111827;
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.titleRule {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  width: 96px;
+  height: 4px;
+  border-radius: 999px;
+  background: repeating-linear-gradient(90deg, #ff1f40 0 9px, #ffd0d8 9px 14px);
+}
+
+.cardHome {
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 4%);
+}
+
+.cardHome:hover {
+  border-color: #ff1f40;
+  box-shadow: 0 16px 30px -18px rgb(255 31 64 / 55%), 0 0 0 3px rgb(255 31 64 / 10%);
+  transform: translateY(-5px);
+}
+
+.ribbonHome {
+  background: repeating-linear-gradient(90deg, #ff1f40 0 9px, #fff 9px 14px);
+}
+
+.shopNowHome {
+  background: #ff1f40;
+  box-shadow: 0 4px 10px -4px rgb(255 31 64 / 60%);
+}
+
+.cardHome:hover .shopNowHome {
+  background: #be0029;
+}
+
+.arrowHome {
+  border: 1px solid #e5e7eb;
+  color: #ff1f40;
+  box-shadow: 0 6px 18px -6px rgb(0 0 0 / 20%);
+}
+
+.arrowHome:hover {
+  border-color: #ff1f40;
+  background: #ff1f40;
+  color: #fff;
+}
+
+.ctaHome {
+  background: #ff1f40;
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 12px 24px -12px rgb(255 31 64 / 80%);
+}
+
+.ctaHome:hover {
+  background: #be0029;
+}
+
 /* ---------- Motion (only when the visitor allows it) ---------- */
 @media (prefers-reduced-motion: no-preference) {
   .frame::before { animation: xmas-spin 6s linear infinite; }
@@ -349,6 +484,8 @@
   .title { animation: xmas-shine 4s linear infinite; }
   .cta::after { animation: xmas-cta-shine 2.8s ease-in-out infinite; }
   .ribbon { animation: xmas-ribbon 2s linear infinite; }
+  .titleRule { animation: xmas-ribbon 1.6s linear infinite; }
+  .frameHome::before { animation-duration: 8s; }
 }
 
 @keyframes xmas-spin {

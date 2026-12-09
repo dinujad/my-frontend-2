@@ -4,13 +4,23 @@ import Link from "next/link";
 import { catalogImageSrc, onCatalogImageError } from "@/lib/media-url";
 import { PRODUCT_IMAGE_PLACEHOLDER, type ProductItem } from "@/lib/products-data";
 import styles from "./Christmas.module.css";
+import type { ChristmasVariant } from "./ChristmasFrame";
 
-export function ChristmasProductCard({ product, className = "" }: { product: ProductItem; className?: string }) {
+export function ChristmasProductCard({
+  product,
+  className = "",
+  variant = "festive",
+}: {
+  product: ProductItem;
+  className?: string;
+  variant?: ChristmasVariant;
+}) {
   const onSale = product.numericPrice > 0 && product.oldPrice;
+  const home = variant === "home";
   return (
-    <Link href={`/product/${product.slug}`} className={`${styles.card} group ${className}`}>
-      <span className={styles.ribbon} aria-hidden="true" />
-      <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-rose-50 via-white to-emerald-50">
+    <Link href={`/product/${product.slug}`} className={`${styles.card} ${home ? styles.cardHome : ""} group ${className}`}>
+      <span className={`${styles.ribbon} ${home ? styles.ribbonHome : ""}`} aria-hidden="true" />
+      <div className={`relative flex aspect-square items-center justify-center overflow-hidden rounded-xl ${home ? "bg-gray-50" : "bg-gradient-to-br from-rose-50 via-white to-emerald-50"}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={catalogImageSrc(product.image) || PRODUCT_IMAGE_PLACEHOLDER}
@@ -27,7 +37,7 @@ export function ChristmasProductCard({ product, className = "" }: { product: Pro
         )}
       </div>
       <div className="flex flex-1 flex-col px-1 pt-3">
-        <span className="truncate text-[11px] font-medium uppercase tracking-wide text-emerald-700">{product.category}</span>
+        <span className={`truncate text-[11px] font-medium uppercase tracking-wide ${home ? "text-gray-400" : "text-emerald-700"}`}>{product.category}</span>
         <h3 className="mt-0.5 line-clamp-2 min-h-[2.5rem] text-sm font-bold leading-snug text-gray-900 group-hover:text-brand-red">
           {product.title}
         </h3>
@@ -38,7 +48,7 @@ export function ChristmasProductCard({ product, className = "" }: { product: Pro
               {product.numericPrice > 0 ? product.price : "Price on request"}
             </span>
           </div>
-          <span className={styles.shopNow}>Shop</span>
+          <span className={`${styles.shopNow} ${home ? styles.shopNowHome : ""}`}>Shop</span>
         </div>
       </div>
     </Link>

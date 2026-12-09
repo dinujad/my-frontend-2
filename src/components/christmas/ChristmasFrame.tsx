@@ -1,7 +1,16 @@
 import type { ReactNode } from "react";
 import styles from "./Christmas.module.css";
 
-const BULB_COLORS = ["#ff2d55", "#ffd60a", "#30d158", "#0a84ff", "#ff9f0a", "#bf5af2"];
+/**
+ * "festive": full-colour night-sky look for the /christmas-special page.
+ * "home": light look in the storefront's white / brand-red palette for the home page.
+ */
+export type ChristmasVariant = "festive" | "home";
+
+const BULB_COLORS: Record<ChristmasVariant, string[]> = {
+  festive: ["#ff2d55", "#ffd60a", "#30d158", "#0a84ff", "#ff9f0a", "#bf5af2"],
+  home: ["#FF1F40", "#f5b301", "#16a34a", "#FF1F40", "#f5b301", "#BE0029"],
+};
 const BULBS = Array.from({ length: 28 }, (_, i) => i);
 // Deterministic "random" spread so server and client markup match.
 const FLAKES = Array.from({ length: 34 }, (_, i) => ({
@@ -21,16 +30,29 @@ type Props = {
   title: string;
   subtitle?: string | null;
   action?: ReactNode;
+  footer?: ReactNode;
   children: ReactNode;
   headingLevel?: "h1" | "h2";
+  variant?: ChristmasVariant;
 };
 
-/** Colourful, animated Christmas frame: spinning rainbow border, light string, snow, ornaments. */
-export function ChristmasFrame({ title, subtitle, action, children, headingLevel = "h2" }: Props) {
+/** Animated Christmas frame: moving border, light string, snow, sparkles and swinging baubles. */
+export function ChristmasFrame({
+  title,
+  subtitle,
+  action,
+  footer,
+  children,
+  headingLevel = "h2",
+  variant = "festive",
+}: Props) {
   const Heading = headingLevel;
+  const home = variant === "home";
+  const colors = BULB_COLORS[variant];
+
   return (
-    <div className={styles.frame}>
-      <div className={styles.panel}>
+    <div className={`${styles.frame} ${home ? styles.frameHome : ""}`}>
+      <div className={`${styles.panel} ${home ? styles.panelHome : ""}`}>
         {/* Decorations */}
         <div className={styles.lights} aria-hidden="true">
           {BULBS.map((i) => (
@@ -38,7 +60,7 @@ export function ChristmasFrame({ title, subtitle, action, children, headingLevel
               key={i}
               className={styles.bulb}
               style={{
-                ["--bulb" as string]: BULB_COLORS[i % BULB_COLORS.length],
+                ["--bulb" as string]: colors[i % colors.length],
                 ["--d" as string]: `${(i % 6) * 0.25}s`,
                 ["--y" as string]: `${Math.round(Math.sin((i / (BULBS.length - 1)) * Math.PI * 6) * 6 + 12)}px`,
               }}
@@ -49,7 +71,7 @@ export function ChristmasFrame({ title, subtitle, action, children, headingLevel
           {FLAKES.map((f, i) => (
             <span
               key={i}
-              className={styles.flake}
+              className={`${styles.flake} ${home ? styles.flakeHome : ""}`}
               style={{
                 left: `${f.left}%`,
                 fontSize: `${f.size}px`,
@@ -64,24 +86,32 @@ export function ChristmasFrame({ title, subtitle, action, children, headingLevel
         </div>
         <div className={styles.sparkles} aria-hidden="true">
           {SPARKLES.map((s, i) => (
-            <span key={i} className={styles.sparkle} style={{ left: `${s.left}%`, top: `${s.top}%`, animationDelay: `${s.delay}s` }} />
+            <span
+              key={i}
+              className={`${styles.sparkle} ${home ? styles.sparkleHome : ""}`}
+              style={{ left: `${s.left}%`, top: `${s.top}%`, animationDelay: `${s.delay}s` }}
+            />
           ))}
         </div>
-        <span className={`${styles.ornament} ${styles.ornamentLeft}`} aria-hidden="true" />
-        <span className={`${styles.ornament} ${styles.ornamentRight}`} aria-hidden="true" />
-        <span className={`${styles.ornament} ${styles.ornamentSmall}`} aria-hidden="true" />
+        <span className={`${styles.ornament} ${styles.ornamentLeft} ${home ? styles.ornamentRed : ""}`} aria-hidden="true" />
+        <span className={`${styles.ornament} ${styles.ornamentRight} ${home ? styles.ornamentGold : ""}`} aria-hidden="true" />
+        <span className={`${styles.ornament} ${styles.ornamentSmall} ${home ? styles.ornamentSilver : ""}`} aria-hidden="true" />
 
         {/* Content */}
         <div className="relative z-10 px-4 pb-8 pt-14 sm:px-8 sm:pb-10 sm:pt-16">
           <div className="mb-7 flex flex-col items-center gap-3 text-center">
-            <span className={styles.eyebrow}>
+            <span className={`${styles.eyebrow} ${home ? styles.eyebrowHome : ""}`}>
               <span aria-hidden="true">🎄</span> Season&apos;s Greetings <span aria-hidden="true">🎁</span>
             </span>
-            <Heading className={styles.title}>{title}</Heading>
-            {subtitle && <p className="max-w-2xl text-sm text-white/90 sm:text-base">{subtitle}</p>}
+            <Heading className={home ? styles.titleHome : styles.title}>{title}</Heading>
+            {home && <span className={styles.titleRule} aria-hidden="true" />}
+            {subtitle && (
+              <p className={`max-w-2xl text-sm sm:text-base ${home ? "text-gray-600" : "text-white/90"}`}>{subtitle}</p>
+            )}
           </div>
           {children}
           {action && <div className="mt-8 flex justify-center">{action}</div>}
+          {footer}
         </div>
       </div>
     </div>
