@@ -47,10 +47,16 @@ export async function getChristmasSeason(): Promise<ChristmasSeason> {
   }
 }
 
+/** Main category plus any extra categories the product is listed in. */
+function productCategorySlugs(p: ProductItem): string[] {
+  const all = [...(p.categorySlugs ?? []), p.categorySlug ?? ""];
+  return all.filter(Boolean);
+}
+
 export function christmasProducts(products: ProductItem[], season: ChristmasSeason): ProductItem[] {
   if (!season.enabled) return [];
   const slugs = new Set(season.category_slugs);
   return products
-    .filter((p) => p.categorySlug && slugs.has(p.categorySlug))
+    .filter((p) => productCategorySlugs(p).some((slug) => slugs.has(slug)))
     .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0) || a.id - b.id);
 }

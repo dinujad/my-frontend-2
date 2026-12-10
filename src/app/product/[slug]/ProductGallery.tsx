@@ -17,6 +17,7 @@ type Props = {
 
 /** Normalize + dedupe so `http://host/storage/x` and `/storage/x` count as one slide */
 function buildSlides(
+  variationImage: string | null,
   image: string,
   imageAlt: string | null | undefined,
   gallery: string[] | undefined,
@@ -24,6 +25,8 @@ function buildSlides(
   title: string
 ): { src: string; alt: string }[] {
   const raw: { src: string; alt?: string | null }[] = [];
+  // The selected variation's own photo leads; the main photo and gallery follow.
+  if (variationImage?.trim()) raw.push({ src: variationImage.trim(), alt: null });
   const main = image?.trim() ?? "";
   if (main) raw.push({ src: main, alt: imageAlt });
   for (const g of galleryItems ?? []) {
@@ -54,13 +57,9 @@ export default function ProductGallery({ title, image, imageAlt, gallery, galler
   const variationImage = useProductGalleryStore((s) => s.variationImage);
   const galleryEpoch = useProductGalleryStore((s) => s.galleryEpoch);
 
-  const effectiveImage = variationImage
-    ? catalogImageSrc(variationImage)
-    : catalogImageSrc(image?.trim() ? image : "");
-
   const slides = useMemo(
-    () => buildSlides(effectiveImage, imageAlt, gallery, galleryItems, title),
-    [effectiveImage, imageAlt, gallery, galleryItems, title]
+    () => buildSlides(variationImage, image, imageAlt, gallery, galleryItems, title),
+    [variationImage, image, imageAlt, gallery, galleryItems, title]
   );
 
   const [active, setActive] = useState(0);

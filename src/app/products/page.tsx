@@ -40,6 +40,8 @@ export type Product = {
   title: string;
   category: string;
   categorySlug?: string;
+  /** All categories the product is listed in (main first). */
+  categories?: { name: string; slug: string }[];
   price: string;
   priceRange?: boolean;
   numericPrice: number;
@@ -59,6 +61,7 @@ export default async function ShopPage() {
     title: p.title,
     category: p.category,
     categorySlug: p.categorySlug,
+    categories: p.categories?.map((c) => ({ name: c.name, slug: c.slug })),
     price: p.price,
     priceRange: p.priceRange,
     numericPrice: p.numericPrice,
