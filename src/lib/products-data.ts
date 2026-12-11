@@ -4,6 +4,8 @@
  */
 export type CategoryItem = {
   id?: number;
+  /** Parent category id; null/absent for a top-level (main) category. */
+  parent_id?: number | null;
   slug: string;
   name: string;
   description?: string;
@@ -71,6 +73,9 @@ export type ProductItem = {
   title: string;
   category: string;
   categorySlug?: string;
+  /** Every category the product is listed in (main first). Older API responses omit it. */
+  categorySlugs?: string[];
+  categories?: { id: number; name: string; slug: string }[];
   /** Full / long description */
   description: string;
   /** Quick summary from API (snake_case JSON) */

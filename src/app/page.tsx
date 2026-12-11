@@ -11,6 +11,8 @@ import { getAllProducts } from "@/lib/products-data";
 import { HomePopup } from "@/components/home/HomePopup";
 import { GoogleReviews } from "@/components/sections/GoogleReviews";
 import { getGoogleReviews } from "@/lib/google-reviews";
+import { getChristmasSeason } from "@/lib/christmas-season";
+import { ChristmasHomeSection } from "@/components/christmas/ChristmasHomeSection";
 
 export const metadata = { alternates: { canonical: "/" } };
 
@@ -53,12 +55,13 @@ const homeSchema = {
 };
 
 export default async function HomePage() {
-  const [products, clientLogos, heroSlides, promoBanners, googleReviews] = await Promise.all([
+  const [products, clientLogos, heroSlides, promoBanners, googleReviews, christmasSeason] = await Promise.all([
     getAllProducts(),
     Promise.resolve(getClientLogos()),
     getHeroSlides(),
     getPromoBanners(),
     getGoogleReviews(),
+    getChristmasSeason(),
   ]);
 
   return (
@@ -102,6 +105,7 @@ export default async function HomePage() {
         </p>
       </section>
       <PromotionalBanners banners={promoBanners} />
+      <ChristmasHomeSection season={christmasSeason} products={products} />
       <FeaturedProducts products={products} />
       <BestSellers products={products} />
       <HomeStaticSections />

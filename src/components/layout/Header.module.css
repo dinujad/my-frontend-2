@@ -151,3 +151,91 @@
     transform: translateX(100%);
   }
 }
+
+/* "Christmas Special" menu item: festive animated pill. */
+.xmasLink {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  overflow: hidden;
+  white-space: nowrap;
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, #c8102e, #ff2d55, #0f8a55, #30b158, #c8102e);
+  background-size: 300% 100%;
+  box-shadow: 0 4px 14px -4px rgb(200 16 46 / 70%), inset 0 0 0 2px rgb(255 214 10 / 75%);
+  text-shadow: 0 1px 1px rgb(0 0 0 / 30%);
+  transition: transform 0.2s;
+}
+
+.xmasLink:hover {
+  transform: translateY(-1px) scale(1.04);
+}
+
+.xmasLinkActive {
+  box-shadow: 0 4px 14px -4px rgb(200 16 46 / 70%), inset 0 0 0 2px #fff;
+}
+
+.xmasLinkMobile {
+  display: flex;
+  margin-bottom: 0.25rem;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+}
+
+.xmasLink::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 55%) 50%, transparent 65%);
+  transform: translateX(-120%);
+}
+
+.xmasIcon {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .xmasLink {
+    animation: xmas-link-flow 4s linear infinite;
+  }
+
+  .xmasLink::after {
+    animation: xmas-link-shine 3s ease-in-out infinite;
+  }
+
+  .xmasIcon {
+    animation: xmas-icon-bob 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes xmas-link-flow {
+  to {
+    background-position: -300% 0;
+  }
+}
+
+@keyframes xmas-link-shine {
+  0%, 40% {
+    transform: translateX(-120%);
+  }
+  80%, 100% {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes xmas-icon-bob {
+  0%, 100% {
+    transform: translateY(0) rotate(-8deg);
+  }
+  50% {
+    transform: translateY(-2px) rotate(8deg);
+  }
+}

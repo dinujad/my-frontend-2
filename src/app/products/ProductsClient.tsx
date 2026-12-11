@@ -287,15 +287,34 @@ function ProductsClientInner({
     setPriceRange([0, maxCatalogPrice]);
   };
 
+  // A ticked main category also matches products in its sub-categories (any depth).
+  const categoryMatchKeys = new Set<string>();
+  for (const sc of selectedCategories) {
+    categoryMatchKeys.add(sc);
+    const root = initialCategories.find((c) => c.name === sc || c.slug === sc);
+    const queue = root?.id != null ? [root.id] : [];
+    const seen = new Set<number>();
+    while (queue.length > 0) {
+      const id = queue.shift()!;
+      if (seen.has(id)) continue;
+      seen.add(id);
+      for (const child of initialCategories) {
+        if (child.parent_id === id && child.id != null) {
+          categoryMatchKeys.add(child.name);
+          categoryMatchKeys.add(child.slug);
+          queue.push(child.id);
+        }
+      }
+    }
+  }
+
   let filteredProducts = initialProducts.filter((product) => {
     const passesCategory =
       selectedCategories.length === 0 ||
-      selectedCategories.some(
-        (sc) =>
-          product.category === sc ||
-          product.category.includes(sc) ||
-          (product.categorySlug && product.categorySlug === sc)
-      );
+      selectedCategories.some((sc) => product.category.includes(sc)) ||
+      categoryMatchKeys.has(product.category) ||
+      (product.categorySlug != null && categoryMatchKeys.has(product.categorySlug)) ||
+      (product.categories?.some((c) => categoryMatchKeys.has(c.name) || categoryMatchKeys.has(c.slug)) ?? false);
     const passesSearch =
       !searchTerm ||
       product.title.toLowerCase().includes(searchTerm) ||
