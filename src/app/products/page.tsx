@@ -6,6 +6,7 @@
 //   • When the real Laravel API is ready, replace the static array below with a server fetch.
 
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { ProductsClient } from "./ProductsClient";
 import { getAllProducts, getAllCategories, type CategoryItem } from "@/lib/products-data";
@@ -50,9 +51,37 @@ export type Product = {
   variantsNote?: string;
 };
 
-export default async function ShopPage() {
+type Props = {
+  searchParams: Promise<{ category?: string }>;
+};
+
+export default async function ShopPage({ searchParams }: Props) {
+  const { category: categoryParam } = await searchParams;
   const allProducts = await getAllProducts();
   const allCategories = await getAllCategories();
+
+  // An unknown category filter previously rendered an empty 200 page.
+  // Redirect it to the unfiltered catalogue. Matching mirrors the client
+  // filter (exact slug/name, plus the partial names used by internal links
+  // such as ?category=Acrylic), and validation is skipped if the catalogue
+  // API returned nothing, so an outage cannot bounce valid links.
+  if (categoryParam && categoryParam !== "all" && allCategories.length > 0) {
+    const needle = categoryParam.toLowerCase();
+    const knownCategory =
+      allCategories.some(
+        (c) =>
+          c.slug.toLowerCase() === needle ||
+          c.name.toLowerCase().includes(needle)
+      ) ||
+      allProducts.some(
+        (p) =>
+          p.category.toLowerCase().includes(needle) ||
+          p.categorySlug?.toLowerCase() === needle
+      );
+    if (!knownCategory) {
+      redirect("/products");
+    }
+  }
   const products: Product[] = allProducts.map((p) => ({
     id: p.id,
     slug: p.slug,
