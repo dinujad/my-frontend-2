@@ -5,9 +5,9 @@ import { getJobOpenings } from "@/lib/job-openings";
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://printworks.lk";
 
 export const metadata: Metadata = {
-  title: "Careers",
+  title: "Printing Jobs in Sri Lanka | Careers",
   description:
-    "Join Print Works.LK in Biyagama. View open roles and apply for graphic design, accounts, and more.",
+    "Join Print Works.LK in Biyagama. Open jobs for designers, printing operators, laser technicians and sales staff. Apply online today.",
   alternates: {
     canonical: `${SITE_URL}/career`,
   },

@@ -14,7 +14,12 @@ import { getGoogleReviews } from "@/lib/google-reviews";
 import { getChristmasSeason } from "@/lib/christmas-season";
 import { ChristmasHomeSection } from "@/components/christmas/ChristmasHomeSection";
 
-export const metadata = { alternates: { canonical: "/" } };
+export const metadata = {
+  title: { absolute: "Print Works.LK | Custom Printing & Stickers in Sri Lanka" },
+  description:
+    "Custom stickers, business cards, UV printing, laser cutting, acrylic and sign boards in Sri Lanka. Island-wide delivery. Get a free quote today.",
+  alternates: { canonical: "/" },
+};
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://printworks.lk";
 
