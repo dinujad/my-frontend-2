@@ -859,12 +859,12 @@ export function LiveChatWidget() {
 
   return (
     <div
-      className="fixed inset-x-3 bottom-3 z-[100] flex flex-col items-end gap-3 sm:inset-x-auto sm:bottom-6 sm:right-6"
+      className="fixed inset-x-3 bottom-[calc(0.75rem+var(--mobile-buy-bar-h,0px))] z-[100] flex flex-col items-end gap-3 sm:inset-x-auto sm:bottom-[calc(1.5rem+var(--mobile-buy-bar-h,0px))] sm:right-6"
       suppressHydrationWarning
     >
       {/* Widget Window */}
       {open && (
-        <div className="flex h-[min(680px,calc(100dvh-1.5rem))] w-full flex-col overflow-hidden rounded-[28px] border border-gray-200/80 bg-white shadow-[0_28px_90px_-20px_rgba(15,23,42,0.38)] ring-1 ring-black/[0.03] animate-in fade-in slide-in-from-bottom-4 duration-300 sm:h-[640px] sm:max-h-[84vh] sm:w-[400px] sm:rounded-[26px]">
+        <div className="flex h-[min(680px,calc(100dvh-1.5rem-var(--mobile-buy-bar-h,0px)))] w-full flex-col overflow-hidden rounded-[28px] border border-gray-200/80 bg-white shadow-[0_28px_90px_-20px_rgba(15,23,42,0.38)] ring-1 ring-black/[0.03] animate-in fade-in slide-in-from-bottom-4 duration-300 sm:h-[640px] sm:max-h-[84vh] sm:w-[400px] sm:rounded-[26px]">
           {/* Header */}
           <div className="relative shrink-0 overflow-hidden bg-gradient-to-r from-[#111827] via-[#171923] to-[#25131b] px-4 py-3.5 sm:px-5 sm:py-4">
             <div className="pointer-events-none absolute -right-8 -top-12 h-28 w-28 rounded-full bg-brand-red/25 blur-3xl" />

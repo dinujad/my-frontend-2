@@ -190,3 +190,10 @@ body {
     animation: none;
   }
 }
+
+/* The product page's mobile buy bar is md:hidden; floating buttons need no lift above it there. */
+@media (min-width: 768px) {
+  :root {
+    --mobile-buy-bar-h: 0px !important;
+  }
+}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import * as Dialog from "@radix-ui/react-dialog";
 import type { ProductAttributeConfig, ProductItem, ProductVariationItem } from "@/lib/products-data";
@@ -212,7 +212,44 @@ export default function ProductInteractive({ product }: { product: ProductItem }
   const addWishlist = useWishlistStore((s) => s.add);
   const removeWishlist = useWishlistStore((s) => s.remove);
   const setVariationImage = useProductGalleryStore((s) => s.setVariationImage);
+  // Publish the mobile buy bar's height so floating buttons (live chat) can sit above it.
+  const mobileBarRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = mobileBarRef.current;
+    if (!el) return;
+    const root = document.documentElement;
+    const update = () => root.style.setProperty("--mobile-buy-bar-h", `${el.offsetHeight}px`);
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      root.style.removeProperty("--mobile-buy-bar-h");
+    };
+  }, []);
   const resetGallery = useProductGalleryStore((s) => s.reset);
+  /** The variation's own photo, else the photo admin chose for one of its option values. */
+  const variationPhoto = (v: ProductVariationItem | null | undefined): string | null => {
+    if (!v) return null;
+    const own = v.image?.trim();
+    if (own) return own;
+    const map = product.option_images;
+    if (!map || Array.isArray(map)) return null;
+    const attrs = v.attributes ?? {};
+    const order = (product.attributes_config ?? []).map((a) => a.name).filter(Boolean) as string[];
+    const names = [...order, ...Object.keys(attrs).filter((k) => !order.includes(k))];
+    for (const name of names) {
+      const value = attrs[name];
+      const url = value != null ? map[name]?.[String(value)] : undefined;
+      if (url?.trim()) return url.trim();
+    }
+    return null;
+  };
+  const showVariationPhoto = (v: ProductVariationItem | null | undefined) => {
+    const photo = variationPhoto(v);
+    if (photo) setVariationImage(photo);
+    else resetGallery();
+  };
   const hasVariations = Boolean(product.variations && product.variations.length > 0);
   // Client request: lowest price first on every product — volume tiers list
   // the cheapest rate at the top, and where a "Without Print" option exists
@@ -241,12 +278,7 @@ export default function ProductInteractive({ product }: { product: ProductItem }
       resetGallery();
       return;
     }
-    const firstVar = product.variations?.find((v) => v.id === selectedVariationId);
-    if (firstVar?.image) {
-      setVariationImage(firstVar.image);
-    } else {
-      resetGallery();
-    }
+    showVariationPhoto(product.variations?.find((v) => v.id === selectedVariationId));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedVariationId]);
 
@@ -337,9 +369,7 @@ export default function ProductInteractive({ product }: { product: ProductItem }
         const pick = pickVariationAfterAttributeChange(k, opts[0], product.variations, attrs, variationAttributeKeys);
         if (pick.id !== selectedVariationId) {
           setSelectedVariationId(pick.id);
-          const vimg = pick.image?.trim();
-          if (vimg) setVariationImage(vimg);
-          else resetGallery();
+          showVariationPhoto(pick);
         }
         return;
       }
@@ -697,9 +727,7 @@ export default function ProductInteractive({ product }: { product: ProductItem }
                             variationAttributeKeys
                           );
                           setSelectedVariationId(pick.id);
-                          const vimg = pick.image?.trim();
-                          if (vimg) setVariationImage(vimg);
-                          else resetGallery();
+                          showVariationPhoto(pick);
                         }}
                         className="w-full appearance-none rounded-xl border border-gray-200 bg-gray-50/50 bg-[length:1rem] bg-[right_0.75rem_center] bg-no-repeat px-3 py-3 pr-10 text-sm font-medium text-gray-900 shadow-sm outline-none transition focus:border-brand-red focus:bg-white focus:ring-2 focus:ring-brand-red/20"
                         style={{
@@ -740,12 +768,7 @@ export default function ProductInteractive({ product }: { product: ProductItem }
                   type="button"
                   onClick={() => {
                     setSelectedVariationId(v.id);
-                    const vimg = v.image?.trim();
-                    if (vimg) {
-                      setVariationImage(vimg);
-                    } else {
-                      resetGallery();
-                    }
+                    showVariationPhoto(v);
                   }}
                   className={clsx(
                     "inline-flex max-w-full items-center gap-2 rounded-xl border px-3 py-2 text-sm font-semibold transition-all duration-200 sm:px-4 sm:py-2.5",
@@ -1149,6 +1172,7 @@ export default function ProductInteractive({ product }: { product: ProductItem }
 
       {/* Mobile sticky — z-50 so it stays above page chrome; full "Request quote" label */}
       <div
+        ref={mobileBarRef}
         className="fixed inset-x-0 bottom-0 z-50 border-t border-gray-200/90 bg-white/95 p-3 shadow-[0_-12px_40px_rgba(15,23,42,0.12)] backdrop-blur-md md:hidden pb-[max(0.75rem,env(safe-area-inset-bottom))]"
         role="region"
         aria-label="Quick purchase"
@@ -1156,12 +1180,12 @@ export default function ProductInteractive({ product }: { product: ProductItem }
         <div className="mx-auto flex max-w-lg items-stretch gap-2.5">
           <div className="min-w-0 flex-1 py-0.5 pr-1">
             <p className="text-[10px] font-bold uppercase tracking-wide text-gray-500">Total</p>
-            <p className="truncate text-lg font-extrabold tabular-nums text-gray-900 sm:text-xl">{isQuoteOnly ? "Price on request" : fmtRs(total)}</p>
+            <p className="truncate text-base font-extrabold tabular-nums text-gray-900 min-[400px]:text-lg sm:text-xl">{isQuoteOnly ? "Price on request" : fmtRs(total)}</p>
           </div>
           <button
             type="button"
             onClick={handleRequestQuote}
-            className="flex min-h-[48px] min-w-[7.25rem] shrink-0 items-center justify-center gap-1 rounded-xl border-2 border-brand-red bg-red-50 px-3 py-2 text-[11px] font-extrabold leading-none text-brand-red transition active:scale-[0.98] sm:text-xs"
+            className="flex min-h-[48px] shrink-0 items-center justify-center gap-1 rounded-xl border-2 border-brand-red bg-red-50 px-2.5 py-2 text-[11px] font-extrabold leading-none text-brand-red transition active:scale-[0.98] sm:text-xs"
           >
             <i className="bi bi-file-earmark-text shrink-0 text-base" aria-hidden />
             <span className="text-center whitespace-nowrap">
@@ -1180,7 +1204,10 @@ export default function ProductInteractive({ product }: { product: ProductItem }
             className="flex h-12 min-h-[48px] min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl bg-brand-red px-3 text-sm font-bold text-white shadow-lg shadow-brand-red/30 transition active:scale-[0.98] disabled:opacity-50"
           >
             <i className="bi bi-cart-plus shrink-0 text-lg" aria-hidden />
-            <span className="truncate">Add to cart</span>
+            <span className="truncate">
+              <span className="min-[420px]:hidden">Add</span>
+              <span className="hidden min-[420px]:inline">Add to cart</span>
+            </span>
           </button>
           )}
         </div>

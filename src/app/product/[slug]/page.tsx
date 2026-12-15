@@ -221,8 +221,8 @@ export default async function ProductPage({ params }: Props) {
         <div className="relative mx-auto max-w-7xl px-3 py-5 sm:px-6 sm:py-8 lg:px-8 lg:py-12">
           <Breadcrumbs items={breadcrumbs} />
 
-          <div className="grid gap-6 sm:gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-12 xl:gap-16 lg:items-start">
-            <div className="lg:sticky lg:top-24">
+          <div className="grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-12 xl:gap-16 lg:items-start">
+            <div className="min-w-0 lg:sticky lg:top-24">
               <ProductGallery
                 title={product.title}
                 image={product.image ?? ""}
@@ -233,7 +233,7 @@ export default async function ProductPage({ params }: Props) {
               />
             </div>
 
-            <div className="flex flex-col">
+            <div className="flex min-w-0 flex-col">
               <div className="overflow-hidden rounded-2xl border border-gray-200/70 bg-white shadow-[0_25px_80px_-32px_rgba(15,23,42,0.14)] sm:rounded-3xl">
                 <div className="border-b border-gray-100 bg-gradient-to-r from-slate-50/80 via-white to-white px-4 py-5 sm:px-7 sm:py-6 lg:px-8">
                   {product.page_settings?.hide_categories != 1 && category ? (

@@ -101,6 +101,8 @@ export type ProductItem = {
   variations?: ProductVariationItem[];
   /** Admin attribute order / labels for variation dimensions */
   attributes_config?: ProductAttributeConfig[] | null;
+  /** Photo to show per option value, chosen in admin: { "Model": { "Model 1 - ...": url } }. */
+  option_images?: Record<string, Record<string, string>> | unknown[] | null;
   additional_services?: ProductAdditionalService[];
   page_settings?: Record<string, any>;
   customization_settings?: Record<string, any>;
