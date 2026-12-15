@@ -82,7 +82,7 @@ export function HeroSlider({ slides }: Props) {
                 )}
               </div>
 
-              <h1
+              <p
                 key={`title-${slide.id}-${index}`}
                 className={`${styles.reveal} ${styles.title} text-balance break-words text-4xl font-extrabold leading-[1.02] tracking-tight text-gray-950 sm:text-5xl lg:text-[clamp(2.4rem,3.8vw,3.65rem)]`}
               >
@@ -95,7 +95,7 @@ export function HeroSlider({ slides }: Props) {
                     {slide.highlight_text}
                   </span>
                 )}
-              </h1>
+              </p>
 
               {slide.description && (
                 <p

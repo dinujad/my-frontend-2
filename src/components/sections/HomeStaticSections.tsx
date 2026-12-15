@@ -34,22 +34,22 @@ const SHOWCASE_ITEMS = [
 const CATEGORY_CHIPS = [
   {
     label: "Digital",
-    href: "/products",
+    href: "/product-category/digital-printing",
     surface: "",
   },
   {
     label: "UV Print",
-    href: "/products?category=UV+Flatbed",
+    href: "/product-category/uv-flatbed-printing",
     surface: "",
   },
   {
     label: "Laser",
-    href: "/products",
+    href: "/product-category/laser-cutting-engraving",
     surface: "",
   },
   {
     label: "Acrylic",
-    href: "/products?category=Acrylic",
+    href: "/product-category/custom-acrylic-products",
     surface: "",
   },
 ] as const;

@@ -208,11 +208,18 @@ function resolveCategoryNames(
   categories: CategoryItem[]
 ): string[] {
   if (!param || param === "all") return [];
-  const bySlug = categories.find((c) => c.slug === param);
+  const needle = param.toLowerCase();
+  const bySlug = categories.find((c) => c.slug.toLowerCase() === needle);
   if (bySlug) return [bySlug.name];
-  const byName = categories.find((c) => c.name === param);
+  const byName = categories.find((c) => c.name.toLowerCase() === needle);
   if (byName) return [byName.name];
-  return [param];
+  // Partial names from internal links (e.g. ?category=Acrylic) resolve to the
+  // real category names, case-insensitively — "Acrylic" previously matched
+  // nothing because the category is "Custom acrylic products & creations".
+  const partial = categories
+    .filter((c) => c.name.toLowerCase().includes(needle))
+    .map((c) => c.name);
+  return partial.length > 0 ? partial : [param];
 }
 
 function ProductsClientInner({
