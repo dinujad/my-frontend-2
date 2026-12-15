@@ -5,18 +5,14 @@
 
 /** Canonical store address (shown on contact + footer). */
 export const PRINTWORKS_ADDRESS =
-  "1st Floor, No.215, 10 New Kandy Rd, Biyagama, Sri Lanka.11650";
+  "1st Floor, No.210, 15 New Kandy Rd, Biyagama, Sri Lanka 11650";
 
 /** Google Maps place short link (Open in Maps). */
-export const PRINTWORKS_MAP_LINK = "https://maps.app.goo.gl/9eYPFUkwyqFyJGok6";
+export const PRINTWORKS_MAP_LINK = "https://maps.app.goo.gl/uZjWVGLmvcgHsDW16";
 
-/** Embed iframe — address query pins the Biyagama location. */
+/** Embed iframe — pinned by coordinates (same spot as PRINTWORKS_MAP_LINK); an address search lands elsewhere. */
 export const PRINTWORKS_MAP_EMBED =
-  "https://www.google.com/maps?q=" +
-  encodeURIComponent(
-    "1st Floor, No.215, 10 New Kandy Rd, Biyagama, Sri Lanka 11650"
-  ) +
-  "&hl=en&z=17&output=embed";
+  "https://www.google.com/maps?q=6.944037,79.991027&hl=en&z=17&output=embed";
 
 export function ContactMap() {
   return (
