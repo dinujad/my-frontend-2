@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import * as Dialog from "@radix-ui/react-dialog";
 import type { ProductAttributeConfig, ProductItem, ProductVariationItem } from "@/lib/products-data";
 import { useCartStore } from "@/stores/cart-store";
-import { trackGa4Event } from "@/lib/analytics";
+import { trackGa4Event, trackContactClick } from "@/lib/analytics";
 import { useWishlistStore } from "@/stores/wishlist-store";
 import { useQuoteCartStore } from "@/stores/quote-cart-store";
 import { useToast } from "@/components/ui/ToastProvider";
@@ -1142,6 +1142,17 @@ export default function ProductInteractive({ product }: { product: ProductItem }
               </button>
             );
           })()}
+
+          <a
+            href={`https://wa.me/94706668885?text=${encodeURIComponent(`Hi, I need a quote for ${product.title}`)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackContactClick("whatsapp", "product")}
+            className={clsx(ctaClass, "w-full bg-emerald-500 text-white font-bold hover:bg-emerald-600 transition-colors")}
+          >
+            <i className="bi bi-whatsapp text-lg" aria-hidden />
+            Get a quote on WhatsApp
+          </a>
 
           <ProductShareBar title={product.title} slug={product.slug} className="mt-1" />
         </section>
