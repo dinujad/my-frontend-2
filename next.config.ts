@@ -47,6 +47,15 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // SEO 2026-12-18: old WordPress URLs still ranking in GSC (24h top
+      // pages) but 404 on the current site. Recover them to live pages.
+      { source: "/product-category/sticker-printing", destination: "/product-category/sticker-printing-cutting", permanent: true },
+      { source: "/product/visiting-card-printing-sri-lanka", destination: "/product/pvc-translucent-business-cards", permanent: true },
+      { source: "/product/die-cut-stickers-sri-lanka", destination: "/product-category/sticker-printing-cutting", permanent: true },
+      { source: "/product/clear-labels-sri-lanka", destination: "/product/printed-transparent-stickers", permanent: true },
+      { source: "/product/uv-dtf-sticker-sheet", destination: "/product/uv-dtf-printing", permanent: true },
+      { source: "/product-category/invitations-wedding", destination: "/product-category/paper-material-printing", permanent: true },
+      { source: "/product-category/t-shirt-printing", destination: "/products", permanent: true },
       // P1 SEO 2026-10-17: recover verified-dead old WordPress URLs.
       // permanent: true emits 308 — treated as permanent by Google, same as 301.
       {
