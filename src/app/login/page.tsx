@@ -3,6 +3,11 @@ import { LoginPageClient } from "./LoginPageClient";
 
 export const dynamic = "force-dynamic";
 
+export const metadata = {
+  title: "Sign In | Print Works.LK",
+  robots: { index: false, follow: false },
+};
+
 export default function LoginPage() {
   return (
     <Suspense
