@@ -110,12 +110,12 @@ function buildProductSchema(product: ProductItem): object | null {
   // never emit price 0), and aggregateRating only from real reviews.
   return {
     "@context": "https://schema.org",
-    "@type": "Product",
+    "@type": priceValue > 0 ? "Product" : "Service",
     "@id": `${productUrl}#product`,
     name: product.title,
     description: product.description || product.short_description || product.title,
     ...(imageUrl ? { image: imageUrl } : {}),
-    sku: product.sku,
+    ...(priceValue > 0 ? { sku: product.sku } : { provider: { "@type": "Organization", name: "Print Works.LK" }, areaServed: "Sri Lanka" }),
     ...(product.category ? { category: product.category } : {}),
     brand: {
       "@type": "Brand",
