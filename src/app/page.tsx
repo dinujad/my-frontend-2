@@ -15,7 +15,7 @@ import { getChristmasSeason } from "@/lib/christmas-season";
 import { ChristmasHomeSection } from "@/components/christmas/ChristmasHomeSection";
 
 export const metadata = {
-  title: { absolute: "Print Works.LK | Custom Printing & Stickers in Sri Lanka" },
+  title: { absolute: "Printing Services in Sri Lanka | Custom Printing - Print Works.LK" },
   description:
     "Custom stickers, business cards, UV printing, laser cutting, acrylic and sign boards in Sri Lanka. Island-wide delivery. Get a free quote today.",
   alternates: { canonical: "/" },
