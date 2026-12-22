@@ -1,6 +1,8 @@
 import { create } from "zustand";
 import type { CartAdditionalService } from "@/lib/cart-services";
 import { cartValue, ga4ItemsFromCart, trackGa4Event } from "@/lib/analytics";
+import type { TierPrice } from "@/lib/products-data";
+import { tierUnitPrice } from "@/lib/tier-price";
 
 export type { CartAdditionalService };
 
@@ -10,6 +12,9 @@ export interface CartItem {
   variation_id?: number | null;
   name: string;
   price: number;
+  /** Price of one without volume pricing, and the tiers, so the price follows the quantity in the cart. */
+  base_price?: number;
+  price_tiers?: TierPrice[];
   customization_fee: number;
   additional_services_fee?: number;
   additional_services?: CartAdditionalService[];
@@ -27,6 +32,12 @@ interface CartState {
   clearCart: () => void;
 }
 
+/** The item with the price for its quantity. Items added before tiers were kept stay as they are. */
+function repriced(item: CartItem): CartItem {
+  if (!item.price_tiers?.length || item.base_price === undefined) return item;
+  return { ...item, price: tierUnitPrice(item.price_tiers, item.base_price, item.quantity) };
+}
+
 export const useCartStore = create<CartState>((set) => ({
   items: [],
   addItem: (item) => {
@@ -40,7 +51,7 @@ export const useCartStore = create<CartState>((set) => ({
         return {
           items: state.items.map((i) =>
             i.id === item.id
-              ? { ...i, quantity: i.quantity + (item.quantity ?? 1) }
+              ? repriced({ ...i, quantity: i.quantity + (item.quantity ?? 1) })
               : i
           ),
         };
@@ -48,12 +59,12 @@ export const useCartStore = create<CartState>((set) => ({
       return {
         items: [
           ...state.items,
-          {
+          repriced({
             ...item,
             quantity: item.quantity ?? 1,
             additional_services_fee: item.additional_services_fee ?? 0,
             additional_services: item.additional_services ?? [],
-          },
+          }),
         ],
       };
     });
@@ -75,7 +86,7 @@ export const useCartStore = create<CartState>((set) => ({
   updateQuantity: (id, quantity) =>
     set((state) => ({
       items: state.items.map((i) =>
-        i.id === id ? { ...i, quantity } : i
+        i.id === id ? repriced({ ...i, quantity }) : i
       ),
     })),
   clearCart: () => set({ items: [] }),
