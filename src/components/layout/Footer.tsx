@@ -77,10 +77,10 @@ export function Footer() {
             <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
 
                 {/* Info & Links Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 w-full">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-[200px_auto_auto_190px_minmax(0,1fr)] gap-12 lg:gap-8 w-full">
 
-                    {/* Column 1: About & Logo (Takes up 3 cols on lg) */}
-                    <div className="lg:col-span-3 flex flex-col space-y-8">
+                    {/* Column 1: About & Logo */}
+                    <div className="flex flex-col space-y-8">
                         {/* Logo Section */}
                         <div className="bg-white/5 backdrop-blur-md border border-white/10 p-5 rounded-3xl w-fit shadow-[0_0_30px_rgba(255,31,64,0.15)]">
                             {/* Direct file — /_next/image returns 500 for this logo */}
@@ -98,8 +98,8 @@ export function Footer() {
                         </p>
                     </div>
 
-                    {/* Column 2: Quick Links (Takes up 2 cols on lg) */}
-                    <div className="lg:col-span-2 flex flex-col space-y-6">
+                    {/* Column 2: Quick Links */}
+                    <div className="flex flex-col space-y-6">
                         <p className="text-sm font-bold tracking-widest uppercase text-brand-red">Quick Links</p>
                         <nav className="flex flex-col space-y-3 text-sm font-light text-gray-400">
                             <Link href="/products" className="hover:text-white transition-colors w-fit">All Products</Link>
@@ -113,7 +113,7 @@ export function Footer() {
                     </div>
 
                     {/* Column: Our Policies */}
-                    <div className="lg:col-span-2 flex flex-col space-y-6">
+                    <div className="flex flex-col space-y-6">
                         <p className="text-sm font-bold tracking-widest uppercase text-brand-red">Our Policies</p>
                         <nav className="flex flex-col space-y-3 text-sm font-light text-gray-400">
                             {POLICY_LINKS.map((item) => (
@@ -128,8 +128,8 @@ export function Footer() {
                         </nav>
                     </div>
 
-                    {/* Column 3: Contact (Takes up 2 cols on lg) */}
-                    <div className="lg:col-span-2 flex flex-col space-y-6">
+                    {/* Column 3: Contact */}
+                    <div className="flex flex-col space-y-6">
                         <p className="text-sm font-bold tracking-widest uppercase text-brand-red">Get In Touch</p>
                         <div className="text-sm font-light text-gray-400 space-y-3">
                             <p className="flex items-start gap-3">
@@ -173,9 +173,9 @@ export function Footer() {
                         </div>
                     </div>
 
-                    {/* Column 4: Location Map (Takes up 3 cols on lg) */}
-                    <div className="lg:col-span-3 flex flex-col gap-10">
-                    <div className="flex flex-col space-y-4 min-h-[220px]">
+                    {/* Column 4: both branches side by side; subgrid keeps headings, addresses and maps level */}
+                    <div className="grid grid-cols-2 gap-x-4 gap-y-4 md:col-span-2 md:gap-x-6 lg:col-span-4 xl:col-span-1">
+                    <div className="row-span-4 grid grid-rows-subgrid">
                         <p className="text-sm font-bold tracking-widest uppercase text-brand-red">Location</p>
                         <p className="text-sm font-light leading-relaxed text-gray-400">
                           <a
@@ -187,7 +187,7 @@ export function Footer() {
                             {PRINTWORKS_ADDRESS}
                           </a>
                         </p>
-                        <div className="w-full flex-1 min-h-[180px] rounded-2xl overflow-hidden border border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.5)]">
+                        <div className="h-[180px] w-full rounded-2xl overflow-hidden border border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.5)]">
                             <iframe
                                 src={PRINTWORKS_MAP_EMBED}
                                 title="Print Works.LK location — Biyagama"
@@ -201,11 +201,8 @@ export function Footer() {
                         </div>
                     </div>
 
-                    <div className="flex flex-col space-y-4">
+                    <div className="row-span-4 grid grid-rows-subgrid">
                         <p className="text-sm font-bold tracking-widest uppercase text-brand-red">Panadura Showroom</p>
-                        <p className="text-sm font-light leading-relaxed text-gray-400">
-                          See, choose and buy our ready-made products in person.
-                        </p>
                         <p className="text-sm font-light leading-relaxed text-gray-400">
                           <a
                             href={PANADURA_MAP_LINK}
@@ -228,6 +225,9 @@ export function Footer() {
                                 referrerPolicy="no-referrer-when-downgrade"
                             />
                         </div>
+                        <p className="text-sm font-light leading-relaxed text-gray-400">
+                          See, choose and buy our ready-made products in person.
+                        </p>
                     </div>
                     </div>
 
