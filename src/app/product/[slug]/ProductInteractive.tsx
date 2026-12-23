@@ -4,6 +4,7 @@ import { useState, useMemo, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import * as Dialog from "@radix-ui/react-dialog";
 import type { ProductAttributeConfig, ProductItem, ProductVariationItem } from "@/lib/products-data";
+import { tierUnitPrice } from "@/lib/tier-price";
 import { useCartStore } from "@/stores/cart-store";
 import { trackGa4Event, trackContactClick } from "@/lib/analytics";
 import { useWishlistStore } from "@/stores/wishlist-store";
@@ -390,12 +391,7 @@ export default function ProductInteractive({ product }: { product: ProductItem }
 
   const basePrice = selectedVariation?.sale_price || selectedVariation?.price || product.numericPrice;
 
-  const currentPricePerUnit = useMemo(() => {
-    if (!activeTiers || activeTiers.length === 0) return basePrice;
-    const sortedTiers = [...activeTiers].sort((a, b) => b.min_qty - a.min_qty);
-    const applicableTier = sortedTiers.find((t) => qty >= t.min_qty);
-    return applicableTier ? applicableTier.unit_price : basePrice;
-  }, [activeTiers, qty, basePrice]);
+  const currentPricePerUnit = useMemo(() => tierUnitPrice(activeTiers, basePrice, qty), [activeTiers, qty, basePrice]);
 
   const isQuoteOnly = Boolean(product.price_on_request) || currentPricePerUnit <= 0;
 
@@ -549,6 +545,8 @@ export default function ProductInteractive({ product }: { product: ProductItem }
         ? `${product.title} - ${Object.values(selectedVariation.attributes || {}).join(" ")}`
         : product.title,
       price: currentPricePerUnit,
+      base_price: basePrice,
+      price_tiers: activeTiers,
       customization_fee: customizationFilled ? customizationFee : 0,
       additional_services_fee: serviceFees.perItem,
       additional_services: selectedServices.map((s) => ({

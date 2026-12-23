@@ -15,7 +15,7 @@ import { getChristmasSeason } from "@/lib/christmas-season";
 import { ChristmasHomeSection } from "@/components/christmas/ChristmasHomeSection";
 
 export const metadata = {
-  title: { absolute: "Printing Services in Sri Lanka | Custom Printing - Print Works.LK" },
+  title: { absolute: "Print Works.LK | Custom Printing & Stickers in Sri Lanka" },
   description:
     "Custom stickers, business cards, UV printing, laser cutting, acrylic and sign boards in Sri Lanka. Island-wide delivery. Get a free quote today.",
   alternates: { canonical: "/" },
@@ -50,24 +50,20 @@ const homeSchema = {
       ],
     },
     {
-      "@type": "LocalBusiness",
-      "@id": `${SITE_URL}/#panadura`,
-      name: "Print Works.LK - Panadura",
-      url: SITE_URL,
-      telephone: "+94-70-666-8885",
+      "@type": "Store",
+      "@id": `${SITE_URL}/#panadura-showroom`,
+      name: "Print Works.LK Panadura Showroom",
+      url: `${SITE_URL}/contact#panadura`,
+      image: `${SITE_URL}/images/logo.png`,
+      telephone: "+94-11-246-5555",
       address: {
         "@type": "PostalAddress",
-        streetAddress: "No.740 B 1/1, Galle Road, Nalluruwa",
+        streetAddress: "No. 740 B 1/1, Galle Road, Nalluruwa",
         addressLocality: "Panadura",
-        postalCode: "12500",
         addressCountry: "LK",
       },
-      openingHoursSpecification: {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
-        opens: "09:00",
-        closes: "18:00",
-      },
+      geo: { "@type": "GeoCoordinates", latitude: 6.6979719, longitude: 79.9128423 },
+      hasMap: "https://maps.app.goo.gl/h99hjiwT3A4tTDzY6",
       parentOrganization: { "@id": `${SITE_URL}/#organization` },
     },
     {
