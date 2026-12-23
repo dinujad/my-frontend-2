@@ -14,18 +14,34 @@ export const PRINTWORKS_MAP_LINK = "https://maps.app.goo.gl/uZjWVGLmvcgHsDW16";
 export const PRINTWORKS_MAP_EMBED =
   "https://www.google.com/maps?q=6.944037,79.991027&hl=en&z=17&output=embed";
 
-export function ContactMap() {
+/** Second branch: the showroom in Panadura. */
+export const PANADURA_ADDRESS =
+  "No. 740 B 1/1, Galle Road, Nalluruwa, Panadura, Sri Lanka";
+
+export const PANADURA_MAP_LINK = "https://maps.app.goo.gl/h99hjiwT3A4tTDzY6";
+
+/** Same spot as PANADURA_MAP_LINK. */
+export const PANADURA_MAP_EMBED =
+  "https://www.google.com/maps?q=6.6979719,79.9128423&hl=en&z=17&output=embed";
+
+export function ContactMap({
+  src = PRINTWORKS_MAP_EMBED,
+  title = "Print Works.LK location — Biyagama",
+}: {
+  src?: string;
+  title?: string;
+}) {
   return (
     <div className="relative h-full w-full overflow-hidden rounded-2xl border-2 border-brand-red/30 bg-gray-100 shadow-xl shadow-brand-red/10 ring-2 ring-brand-red/10 transition-all duration-300 hover:border-brand-red/50 hover:shadow-2xl hover:shadow-brand-red/15">
       <iframe
-        src={PRINTWORKS_MAP_EMBED}
+        src={src}
         width="100%"
         height="100%"
         style={{ border: 0 }}
         allowFullScreen
         loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"
-        title="Print Works.LK location — Biyagama"
+        title={title}
         className="absolute inset-0 h-full w-full"
       />
       <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-[#fdf2f4]/95 to-transparent" />

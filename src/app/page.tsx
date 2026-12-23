@@ -50,6 +50,23 @@ const homeSchema = {
       ],
     },
     {
+      "@type": "Store",
+      "@id": `${SITE_URL}/#panadura-showroom`,
+      name: "Print Works.LK Panadura Showroom",
+      url: `${SITE_URL}/contact#panadura`,
+      image: `${SITE_URL}/images/logo.png`,
+      telephone: "+94-11-246-5555",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "No. 740 B 1/1, Galle Road, Nalluruwa",
+        addressLocality: "Panadura",
+        addressCountry: "LK",
+      },
+      geo: { "@type": "GeoCoordinates", latitude: 6.6979719, longitude: 79.9128423 },
+      hasMap: "https://maps.app.goo.gl/h99hjiwT3A4tTDzY6",
+      parentOrganization: { "@id": `${SITE_URL}/#organization` },
+    },
+    {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
       name: "Print Works.LK",

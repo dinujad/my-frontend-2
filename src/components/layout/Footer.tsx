@@ -4,6 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { SocialIconLinks } from "@/components/layout/SocialIconLinks";
 import {
+  PANADURA_ADDRESS,
+  PANADURA_MAP_EMBED,
+  PANADURA_MAP_LINK,
   PRINTWORKS_ADDRESS,
   PRINTWORKS_MAP_EMBED,
   PRINTWORKS_MAP_LINK,
@@ -171,7 +174,8 @@ export function Footer() {
                     </div>
 
                     {/* Column 4: Location Map (Takes up 3 cols on lg) */}
-                    <div className="lg:col-span-3 flex flex-col space-y-4 md:h-full lg:h-56 min-h-[220px]">
+                    <div className="lg:col-span-3 flex flex-col gap-10">
+                    <div className="flex flex-col space-y-4 min-h-[220px]">
                         <p className="text-sm font-bold tracking-widest uppercase text-brand-red">Location</p>
                         <p className="text-sm font-light leading-relaxed text-gray-400">
                           <a
@@ -195,6 +199,36 @@ export function Footer() {
                                 referrerPolicy="no-referrer-when-downgrade"
                             />
                         </div>
+                    </div>
+
+                    <div className="flex flex-col space-y-4">
+                        <p className="text-sm font-bold tracking-widest uppercase text-brand-red">Panadura Showroom</p>
+                        <p className="text-sm font-light leading-relaxed text-gray-400">
+                          See, choose and buy our ready-made products in person.
+                        </p>
+                        <p className="text-sm font-light leading-relaxed text-gray-400">
+                          <a
+                            href={PANADURA_MAP_LINK}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="hover:text-white transition-colors"
+                          >
+                            {PANADURA_ADDRESS}
+                          </a>
+                        </p>
+                        <div className="h-[180px] w-full rounded-2xl overflow-hidden border border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.5)]">
+                            <iframe
+                                src={PANADURA_MAP_EMBED}
+                                title="Print Works.LK showroom — Panadura"
+                                width="100%"
+                                height="100%"
+                                style={{ border: 0, filter: 'invert(90%) hue-rotate(180deg) brightness(85%) contrast(90%) grayscale(20%)' }}
+                                allowFullScreen
+                                loading="lazy"
+                                referrerPolicy="no-referrer-when-downgrade"
+                            />
+                        </div>
+                    </div>
                     </div>
 
                 </div>

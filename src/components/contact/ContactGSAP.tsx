@@ -5,7 +5,14 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ContactForm } from "@/components/contact/ContactForm";
-import { ContactMap, PRINTWORKS_ADDRESS, PRINTWORKS_MAP_LINK } from "@/components/contact/ContactMap";
+import {
+    ContactMap,
+    PANADURA_ADDRESS,
+    PANADURA_MAP_EMBED,
+    PANADURA_MAP_LINK,
+    PRINTWORKS_ADDRESS,
+    PRINTWORKS_MAP_LINK,
+} from "@/components/contact/ContactMap";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -197,6 +204,14 @@ export function ContactGSAP() {
                                     </div>
                                     <div>
                                         <p className="text-sm font-bold uppercase tracking-widest text-white/70 mb-2">
+                                            Panadura Showroom
+                                        </p>
+                                        <p className="text-lg text-white/95 font-medium leading-relaxed">
+                                            {PANADURA_ADDRESS}
+                                        </p>
+                                    </div>
+                                    <div>
+                                        <p className="text-sm font-bold uppercase tracking-widest text-white/70 mb-2">
                                             Hours
                                         </p>
                                         <p className="text-lg text-white/95 font-medium">
@@ -258,6 +273,40 @@ export function ContactGSAP() {
                 <div className="rounded-3xl overflow-hidden shadow-2xl border border-gray-100 bg-white p-2">
                     <div className="rounded-2xl overflow-hidden h-[500px] w-full relative bg-gray-100">
                         <ContactMap />
+                    </div>
+                </div>
+            </section>
+
+            {/* Panadura showroom */}
+            <section id="panadura" className="scroll-mt-32 px-4 pb-24 mx-auto max-w-6xl">
+                <div className="mb-10 text-center">
+                    <div className="flex items-center justify-center gap-4">
+                        <span className="h-px w-12 bg-brand-red/30" />
+                        <h2 className="text-center text-3xl font-black text-gray-900 tracking-tight">
+                            Our Panadura <span className="text-brand-red">showroom</span>
+                        </h2>
+                        <span className="h-px w-12 bg-brand-red/30" />
+                    </div>
+                    <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-gray-600">
+                        See it, love it, take it home. Browse our ready-made products in person and buy your favourites on the spot. Closer to Biyagama? You can shop ready-made products at our main workshop too.
+                    </p>
+                    <p className="mt-6 text-gray-600 font-medium">{PANADURA_ADDRESS}</p>
+                    <a
+                        href={PANADURA_MAP_LINK}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Open the Panadura showroom in Google Maps"
+                        className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-red hover:underline"
+                    >
+                        Open in Google Maps
+                        <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden>
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                        </svg>
+                    </a>
+                </div>
+                <div className="rounded-3xl overflow-hidden shadow-2xl border border-gray-100 bg-white p-2">
+                    <div className="rounded-2xl overflow-hidden h-[500px] w-full relative bg-gray-100">
+                        <ContactMap src={PANADURA_MAP_EMBED} title="Print Works.LK showroom — Panadura" />
                     </div>
                 </div>
             </section>
