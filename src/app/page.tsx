@@ -50,6 +50,27 @@ const homeSchema = {
       ],
     },
     {
+      "@type": "LocalBusiness",
+      "@id": `${SITE_URL}/#panadura`,
+      name: "Print Works.LK - Panadura",
+      url: SITE_URL,
+      telephone: "+94-70-666-8885",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "No.740 B 1/1, Galle Road, Nalluruwa",
+        addressLocality: "Panadura",
+        postalCode: "12500",
+        addressCountry: "LK",
+      },
+      openingHoursSpecification: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+        opens: "09:00",
+        closes: "18:00",
+      },
+      parentOrganization: { "@id": `${SITE_URL}/#organization` },
+    },
+    {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
       name: "Print Works.LK",
