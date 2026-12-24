@@ -209,6 +209,9 @@ export function ContactGSAP() {
                                         <p className="text-lg text-white/95 font-medium leading-relaxed">
                                             {PANADURA_ADDRESS}
                                         </p>
+                                        <Link href="/locations/panadura" className="inline-block mt-2 text-white/80 underline underline-offset-4 hover:text-white transition-colors">
+                                            Printing services in Panadura
+                                        </Link>
                                     </div>
                                     <div>
                                         <p className="text-sm font-bold uppercase tracking-widest text-white/70 mb-2">
