@@ -47,6 +47,16 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      { source: "/product-tag/:path*", destination: "/products", permanent: true },
+      { source: "/contact-us", destination: "/contact", permanent: true },
+      { source: "/digital-printing", destination: "/product-category/digital-printing", permanent: true },
+      { source: "/laser-cutting", destination: "/product-category/laser-cutting-engraving", permanent: true },
+      { source: "/promotional-items", destination: "/product-category/promotional-gift-items", permanent: true },
+      { source: "/product/uv-dtf-printing-in-sri-lanka", destination: "/product/uv-dtf-printing", permanent: true },
+      { source: "/sticker-printing-cutting-service-in-colombo-sri-lanka", destination: "/product-category/sticker-printing-cutting", permanent: true },
+      { source: "/plastic-card-printing-in-srilanka", destination: "/product-category/pvc-card-printing", permanent: true },
+      { source: "/uv-printing-in-srilanka", destination: "/product-category/uv-flatbed-printing", permanent: true },
+      { source: "/request-quote", destination: "/quote", permanent: true },
       // SEO 2026-12-18: old WordPress URLs still ranking in GSC (24h top
       // pages) but 404 on the current site. Recover them to live pages.
       { source: "/product-category/sticker-printing", destination: "/product-category/sticker-printing-cutting", permanent: true },
