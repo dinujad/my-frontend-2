@@ -202,7 +202,7 @@ export function Footer() {
                     </div>
 
                     <div className="row-span-4 grid grid-rows-subgrid">
-                        <p className="text-sm font-bold tracking-widest uppercase text-brand-red">Panadura Showroom</p>
+                        <p className="text-sm font-bold tracking-widest uppercase text-brand-red"><Link href="/locations/panadura" className="hover:text-white transition-colors">Panadura Showroom</Link></p>
                         <p className="text-sm font-light leading-relaxed text-gray-400">
                           <a
                             href={PANADURA_MAP_LINK}
