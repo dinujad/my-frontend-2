@@ -47,6 +47,15 @@ export default async function ChristmasSpecialPage() {
             </>
           )}
         </ChristmasFrame>
+        <section className="mx-auto mt-10 max-w-3xl text-gray-700">
+          <h2 className="text-2xl font-bold">Christmas Gifts &amp; Decorations in Sri Lanka</h2>
+          <p className="mt-3">Discover Christmas gifts and decorations in Sri Lanka at PrintWorks. Explore festive sticker sheets, wooden ornaments, acrylic bookmarks, coasters and Christmas wall art, then confirm availability and delivery before ordering.</p>
+          <h2 className="mt-6 text-xl font-bold">Christmas Gifts for Friends &amp; Family</h2>
+          <p className="mt-2">Bookmarks, key tags and coasters make small festive gifts.</p>
+          <h2 className="mt-6 text-xl font-bold">Frequently Asked Questions</h2>
+          <h3 className="mt-3 font-semibold">Do you deliver across Sri Lanka?</h3>
+          <p>Yes, islandwide delivery is available. Confirm timing when ordering.</p>
+        </section>
       </div>
     </main>
   );
