@@ -89,7 +89,7 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: "/business-stationery/pvc-id-cards-office-id-printing/",
+        source: "/business-stationery/pvc-id-cards-office-id-printing",
         destination: "/product-category/pvc-card-printing",
         permanent: true,
       },
@@ -663,17 +663,17 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/blog-full-width",
-        destination: "/",
+        destination: "",
         permanent: true,
       },
       {
         source: "/blog-v1",
-        destination: "/",
+        destination: "",
         permanent: true,
       },
       {
         source: "/blog-v3",
-        destination: "/",
+        destination: "",
         permanent: true,
       },
       {
@@ -703,7 +703,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/home-3",
-        destination: "/",
+        destination: "",
         permanent: true,
       },
       {
@@ -743,7 +743,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/sample-page-2",
-        destination: "/",
+        destination: "",
         permanent: true,
       },
       {
@@ -758,7 +758,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/site",
-        destination: "/",
+        destination: "",
         permanent: true,
       },
       {
