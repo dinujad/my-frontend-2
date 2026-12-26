@@ -117,7 +117,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
           </h1>
           {category.description && (
             <p className="mt-4 max-w-2xl text-gray-600 leading-relaxed">
-              {category.description}
+              <span dangerouslySetInnerHTML={{ __html: category.description }} />
             </p>
           )}
         </header>
