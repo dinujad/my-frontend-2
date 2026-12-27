@@ -52,7 +52,12 @@ export default async function ChristmasSpecialPage() {
           <p className="mt-3">Discover Christmas gifts and decorations in Sri Lanka at PrintWorks. Explore festive sticker sheets, wooden ornaments, acrylic bookmarks, coasters and Christmas wall art, then confirm availability and delivery before ordering.</p>
           <h2 className="mt-6 text-xl font-bold">Christmas Gifts for Friends &amp; Family</h2>
           <p className="mt-2">Bookmarks, key tags and coasters make small festive gifts.</p>
-          <h2 className="mt-6 text-xl font-bold">Frequently Asked Questions</h2>
+          <h2 className="mt-6 text-xl font-bold">Christmas Decorations for Homes</h2><p className="mt-2">Door hangings, wooden ornaments and standing signs.</p>
+<h2 className="mt-6 text-xl font-bold">Christmas Stickers &amp; Gift Wrapping</h2><p className="mt-2">Sticker sheets in different sizes and designs.</p>
+<h2 className="mt-6 text-xl font-bold">Personalized Christmas Gifts</h2><p className="mt-2">Confirm customisation options when ordering.</p>
+<h2 className="mt-6 text-xl font-bold">Christmas Gift Prices in Sri Lanka</h2><p className="mt-2">Prices are shown on each product page.</p>
+<h2 className="mt-6 text-xl font-bold">Delivery &amp; Ordering Information</h2><p className="mt-2">Islandwide delivery available; confirm timing and payment when ordering.</p>
+<h2 className="mt-6 text-xl font-bold">Frequently Asked Questions</h2>
           <h3 className="mt-3 font-semibold">Do you deliver across Sri Lanka?</h3>
           <p>Yes, islandwide delivery is available. Confirm timing when ordering.</p>
         </section>
