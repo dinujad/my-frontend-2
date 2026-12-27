@@ -58,7 +58,11 @@ export default async function ChristmasSpecialPage() {
 <h2 className="mt-6 text-xl font-bold">Christmas Gift Prices in Sri Lanka</h2><p className="mt-2">Prices are shown on each product page.</p>
 <h2 className="mt-6 text-xl font-bold">Delivery &amp; Ordering Information</h2><p className="mt-2">Islandwide delivery available; confirm timing and payment when ordering.</p>
 <h2 className="mt-6 text-xl font-bold">Frequently Asked Questions</h2>
-          <h3 className="mt-3 font-semibold">Do you deliver across Sri Lanka?</h3>
+          <h3 className="mt-3 font-semibold">Where can I buy Christmas decorations in Sri Lanka?</h3><p>At PrintWorks, online with islandwide delivery.</p>
+<h3 className="mt-3 font-semibold">What Christmas gifts are available at PrintWorks?</h3><p>Sticker sheets, ornaments, bookmarks, coasters and wall art.</p>
+<h3 className="mt-3 font-semibold">Can I personalize Christmas gifts?</h3><p>Confirm customisation options when ordering.</p>
+<h3 className="mt-3 font-semibold">How early should I order custom Christmas decorations?</h3><p>Order early and confirm timing before ordering.</p>
+<h3 className="mt-3 font-semibold">Do you deliver Christmas gifts across Sri Lanka?</h3>
           <p>Yes, islandwide delivery is available. Confirm timing when ordering.</p>
         </section>
       </div>
