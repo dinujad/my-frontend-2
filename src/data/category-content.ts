@@ -276,7 +276,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     ]
   },
   "digital-printing": {
-      "h1": "Digital Printing in Sri Lanka",
+      "h1": "Digital & Large Format Printing in Sri Lanka",
         "guideLink": { "label": "Read our Digital Printing Guide", "href": "/blog/digital-printing-sri-lanka" },
     "intro": "Digital Printing in Sri Lanka — flex banners, backlit displays, large-format stickers and one-way vision film printed by Print Works. From shopfront banners and event backdrops to window graphics and reusable magnet stickers, we handle digital and large-format printing for businesses of every size. Your designs are printed in vivid full colour at sizes that get noticed, on materials chosen for indoor or outdoor use. Whether it is a single banner or a full set of prints, we deliver sharp, professional results.",
     "sections": [
