@@ -152,7 +152,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     ]
   },
   "signage-boards": {
-      "h1": "Signage Boards in Sri Lanka",
+      "h1": "Office Door Signs & Name Plates in Sri Lanka",
     "intro": "Signage Boards in Sri Lanka — retail, corporate, safety and wayfinding signage for indoor and outdoor use from Print Works. From shop boards and office name plates to directional signs and safety notices, we produce clear, professional signage that helps customers find you and understand your space. Every board is made to order with your text, logo and branding, finished for durability in Sri Lankan conditions. We work with shops, offices, factories, clinics and schools — producing everything from a single name plate to full sets of directional boards.",
     "sections": [
       {
