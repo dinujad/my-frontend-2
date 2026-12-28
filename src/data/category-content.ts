@@ -25,6 +25,7 @@ export interface CategoryContent {
 
 export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
   "uv-flatbed-printing": {
+    "h1": "UV Flatbed Printing Services in Sri Lanka",
     "intro": "UV Flatbed Printing in Sri Lanka — direct, high-quality printing onto acrylic, wood, metal, glass and ceramics for signage, displays and custom pieces. Unlike paper printing, UV flatbed printing cures ink directly onto rigid surfaces, giving a durable finish with sharp detail and vivid colour. It is a popular choice for businesses, event organisers and homeowners who want crisp graphics on materials that go far beyond paper. From branded acrylic panels to printed wooden signs and glass décor, every piece is produced to order at our Biyagama facility.",
     "sections": [
       {
