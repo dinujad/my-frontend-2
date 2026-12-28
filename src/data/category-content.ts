@@ -195,6 +195,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     ]
   },
   "pvc-card-printing": {
+    "h1": "PVC Card Printing in Sri Lanka",
     "intro": "PVC Card Printing in Sri Lanka — custom ID cards, membership cards, key cards and visitor passes printed by Print Works. We produce durable PVC cards for companies, schools, events and clubs, from corporate and student ID cards to event passes, key cards, membership cards, warranty cards and translucent PVC business cards. Each card is printed in full colour with your branding, names, photos or member details. Order the exact quantity you need, with consistent quality across every card in the batch.",
     "sections": [
       {
