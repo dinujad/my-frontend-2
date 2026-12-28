@@ -67,6 +67,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     ]
   },
   "custom-acrylic-products": {
+    "h1": "Custom Acrylic Products & Display Solutions in Sri Lanka",
     "intro": "Custom Acrylic Products in Sri Lanka — bespoke acrylic creations from Print Works, including display cubes, name plate holders, desk sign holders, donation boxes with a built-in lock, and L-shape stands. Acrylic is the material of choice for modern offices, retail counters and events: clear, professional and easy to brand with your logo. Every piece is made to order, cut and finished for a clean, polished look. Ideal for reception desks, exhibitions, restaurants and retail displays across Sri Lanka.",
     "sections": [
       {
