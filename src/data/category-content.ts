@@ -107,7 +107,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     ]
   },
   "sticker-printing-cutting": {
-    "h1": "Custom Sticker Printing in Sri Lanka",
+    "h1": "Sticker Printing in Sri Lanka | Custom Stickers",
         "guideLink": { "label": "Read our Sticker Printing Guide", "href": "/blog/sticker-printing-sri-lanka" },
     "intro": "Sticker Printing & Cutting in Sri Lanka — custom stickers, laptop stickers, logo stickers, vinyl decals and short-run packaging labels from Print Works. Choose die-cut stickers cut precisely to your design's shape, or kiss-cut stickers that peel easily from the backing sheet. Perfect for branding, product packaging, laptops, vehicles and promotions, every order is printed to order and supplied ready to apply. Whether you need a handful of laptop stickers or a full set of branded packaging labels, short runs and custom shapes are no problem.",
     "sections": [
