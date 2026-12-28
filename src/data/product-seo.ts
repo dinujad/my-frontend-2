@@ -213,7 +213,7 @@ export const productSeoOverrides: Record<string, ProductSeoOverride> = {
     title: "Transparent Sticker Printing in Sri Lanka",
     description:
       "Transparent sticker printing in Sri Lanka — clear stickers for products, packaging and branding that show the surface beneath.",
-    h1: "Printed Transparent Stickers",
+    h1: "Transparent Sticker Printing in Sri Lanka",
   },
   // "vinyl sticker" 21/1 — only vinyl product.
   "custom-vinyl-decals": {
