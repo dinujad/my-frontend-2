@@ -15,9 +15,9 @@ import { getChristmasSeason } from "@/lib/christmas-season";
 import { ChristmasHomeSection } from "@/components/christmas/ChristmasHomeSection";
 
 export const metadata = {
-  title: { absolute: "Print Works.LK | Custom Printing & Stickers in Sri Lanka" },
+  title: { absolute: "Printing Shop Sri Lanka | Custom Printing | Print Works.LK" },
   description:
-    "Custom stickers, business cards, UV printing, laser cutting, acrylic and sign boards in Sri Lanka. Island-wide delivery. Get a free quote today.",
+    "Custom printing services in Sri Lanka for stickers, signage, UV printing, acrylic products and laser cutting. Visit Biyagama or Panadura and request a quote.",
   alternates: { canonical: "/" },
 };
 
@@ -127,10 +127,10 @@ export default async function HomePage() {
         </p>
       </section>
       <PromotionalBanners banners={promoBanners} />
-      <ChristmasHomeSection season={christmasSeason} products={products} />
       <FeaturedProducts products={products} />
       <BestSellers products={products} />
       <HomeStaticSections />
+      <ChristmasHomeSection season={christmasSeason} products={products} />
       <OurClientsSection logos={clientLogos} />
       <HomePopup />
       <GoogleReviews reviews={googleReviews} />
