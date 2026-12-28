@@ -319,6 +319,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     ]
   },
   "laser-cutting-engraving": {
+    "h1": "Laser Cutting & Engraving Services in Sri Lanka",
     "intro": "Laser Cutting & Engraving in Sri Lanka — precision cutting and engraving on acrylic, wood, plywood and tile by Print Works. From custom signage and decorative panels to personalised gifts and engraved plaques, our laser work brings crisp detail to every project. Your designs are cut cleanly and engraved with fine, lasting precision. Whether it is a one-off gift or a production run for your business, we deliver work finished to a professional standard.",
     "sections": [
       {
