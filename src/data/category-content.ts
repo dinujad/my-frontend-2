@@ -237,6 +237,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     ]
   },
   "badges-tags": {
+    "h1": "Custom Badges & Name Tags in Sri Lanka",
     "intro": "Badges & Tags in Sri Lanka — engraved metal pin badges, acrylic name badges, key tags and promotional badges from Print Works. From staff name badges and company logo badges to event tags and electrical panel labels, we make badges for offices, factories, schools, events and retail. Choose engraved metal for a premium finish or colourful acrylic for a modern look, each made to carry your branding. Whether you need badges for daily wear or one-off promotions, every piece is finished to a professional standard.",
     "sections": [
       {
