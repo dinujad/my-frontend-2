@@ -118,6 +118,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
           {category.description && (
             <div className="mt-4 max-w-2xl text-gray-600 leading-relaxed" dangerouslySetInnerHTML={{ __html: category.description }} />
           )}
+        {slug === "sticker-printing-cutting" && (<Link href="/quote" className="mt-5 block rounded-lg bg-brand-red px-5 py-3 text-center font-semibold text-white sm:hidden">Request a Quote</Link>)}
         </header>
 
         {products.length === 0 ? (
@@ -222,7 +223,38 @@ export default async function CategoryPage({ params, searchParams }: Props) {
               </p>
             )}
 
-            {content.sections.map((s) => (
+            {slug === "sticker-printing-cutting" && (
+          <div className="mt-8 overflow-x-auto">
+            <h3 className="text-lg font-semibold text-gray-900">Sticker materials compared</h3>
+            <table className="mt-3 w-full max-w-3xl text-left text-sm text-gray-600">
+              <thead>
+                <tr>
+                  <th className="px-3 py-2">Material</th>
+                  <th className="px-3 py-2">Look</th>
+                  <th className="px-3 py-2">Best for</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td className="px-3 py-2">White vinyl / PVC</td>
+                  <td className="px-3 py-2">Opaque, full colour</td>
+                  <td className="px-3 py-2">Logo, laptop and packaging stickers</td>
+                </tr>
+                <tr>
+                  <td className="px-3 py-2">Transparent</td>
+                  <td className="px-3 py-2">Clear background</td>
+                  <td className="px-3 py-2">Bottles, glass and product labels</td>
+                </tr>
+                <tr>
+                  <td className="px-3 py-2">Paper</td>
+                  <td className="px-3 py-2">Matte, writable</td>
+                  <td className="px-3 py-2">Short-run indoor labels and sheets</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        )}
+        {content.sections.map((s) => (
               <div key={s.heading} className="mt-8">
                 <h3 className="text-lg font-semibold text-gray-900">{s.heading}</h3>
                 {s.paragraphs.map((p, i) => (
