@@ -130,11 +130,26 @@ export default async function PrintingPriceListPage() {
     });
   }
 
-  const updatedLabel = new Date().toLocaleDateString("en-GB", {
-    timeZone: "Asia/Colombo",
-    day: "numeric",
-    month: "long",
-    year: "numeric",
+  const CATEGORY_PRIORITY = [
+    "sticker-printing-cutting",
+    "digital-printing",
+    "custom-acrylic-products",
+    "signage-boards",
+    "pvc-card-printing",
+    "badges-tags",
+    "uv-flatbed-printing",
+    "laser-cutting-engraving",
+    "cnc-cutting-engraving",
+  ];
+  const priorityIndex = (slug: string) => {
+    const index = CATEGORY_PRIORITY.indexOf(slug);
+    return index === -1 ? CATEGORY_PRIORITY.length : index;
+  };
+  groups.sort((a, b) => {
+    const aChristmas = a.slug.includes("christmas");
+    const bChristmas = b.slug.includes("christmas");
+    if (aChristmas !== bChristmas) return aChristmas ? 1 : -1;
+    return priorityIndex(a.slug) - priorityIndex(b.slug);
   });
 
   return (
@@ -170,13 +185,27 @@ export default async function PrintingPriceListPage() {
           never publish a price we cannot honour, and we never show Rs 0.00
           placeholders.
         </p>
-        <p className="text-sm text-gray-500">Last updated: {updatedLabel}</p>
+        <p className="text-sm text-gray-500">Prices shown from our live catalogue.</p>
       </div>
+
+      <nav className="mt-6 flex flex-wrap gap-2">
+        {groups
+          .filter((g) => g.priced.length > 0)
+          .map((g) => (
+            <a
+              key={g.slug}
+              href={`#${g.slug}`}
+              className="rounded-full border border-gray-300 px-3 py-1 text-sm text-gray-700"
+            >
+              {g.name}
+            </a>
+          ))}
+      </nav>
 
       {groups
         .filter((g) => g.priced.length > 0)
         .map((g) => (
-          <section key={g.slug} className="mt-10">
+          <section key={g.slug} id={g.slug} className="mt-10">
             <h2 className="text-xl font-bold text-gray-900 sm:text-2xl">{g.name}</h2>
             <div className="mt-4 overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm">
               <table className="w-full min-w-[480px] text-left text-[15px]">
