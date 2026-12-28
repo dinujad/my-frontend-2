@@ -118,7 +118,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
           {category.description && (
             <div className="mt-4 max-w-2xl text-gray-600 leading-relaxed" dangerouslySetInnerHTML={{ __html: category.description }} />
           )}
-        {(slug === "sticker-printing-cutting" || slug === "digital-printing" || slug === "signage-boards" || slug === "laser-cutting-engraving" || slug === "cnc-cutting-engraving" || slug === "uv-flatbed-printing" || slug === "pvc-card-printing") && (<Link href="/quote" className="mt-5 block rounded-lg bg-brand-red px-5 py-3 text-center font-semibold text-white sm:hidden">Request a Quote</Link>)}
+        {(slug === "sticker-printing-cutting" || slug === "digital-printing" || slug === "signage-boards" || slug === "laser-cutting-engraving" || slug === "cnc-cutting-engraving" || slug === "uv-flatbed-printing" || slug === "pvc-card-printing" || slug === "badges-tags") && (<Link href="/quote" className="mt-5 block rounded-lg bg-brand-red px-5 py-3 text-center font-semibold text-white sm:hidden">Request a Quote</Link>)}
         </header>
 
         {products.length === 0 ? (
