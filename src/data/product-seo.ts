@@ -23,10 +23,10 @@ export interface ProductSeoOverride {
 export const productSeoOverrides: Record<string, ProductSeoOverride> = {
   // "sticker printing" — 222 impressions, position 5.9, CTR 0.4% (28d, SC)
   "custom-logo-stickers": {
-    title: "Custom Logo Stickers — Sticker Printing in Sri Lanka",
+    title: "Custom Logo Stickers Sri Lanka",
     description:
       "Logo sticker printing in Sri Lanka — transparent, white PVC and UV DTF stickers for products, packaging, laptops and vehicles, with island-wide delivery.",
-    h1: "Custom Logo Stickers — Sticker Printing in Sri Lanka",
+    h1: "Custom Logo Sticker Printing in Sri Lanka",
   },
   // "sticker printing" (second page splitting the query) — 141 impr, pos 6.3
   "large-format-sticker-printing": {
