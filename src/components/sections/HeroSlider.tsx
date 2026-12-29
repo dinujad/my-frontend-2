@@ -148,6 +148,8 @@ export function HeroSlider({ slides }: Props) {
                       alt={slide.title_line1}
                       className={imageClassName}
                       onError={onCatalogImageError}
+                      fetchPriority={index === 0 ? 'high' : 'auto'}
+                      loading={index === 0 ? 'eager' : 'lazy'}
                     />
                   ) : (
                     <Image
