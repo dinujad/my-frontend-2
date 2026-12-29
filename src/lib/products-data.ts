@@ -130,6 +130,32 @@ export type ProductItem = {
   sort_order?: number;
 };
 
+/**
+ * The only product fields a card renders. Homepage sections are Client
+ * Components, so every field passed to them is serialised into the HTML:
+ * passing full ProductItems (descriptions, FAQs, variations, galleries)
+ * for the whole catalogue twice made the homepage ~1.6MB. Slim first.
+ */
+export type ProductCardItem = Pick<
+  ProductItem,
+  | "id" | "slug" | "title" | "category" | "badge" | "image" | "image_alt"
+  | "price" | "numericPrice" | "oldPrice" | "offer_price"
+  | "is_featured" | "is_special_offer" | "is_on_sale" | "is_top_rated"
+  | "sort_order"
+>;
+
+export function toProductCard(p: ProductItem): ProductCardItem {
+  return {
+    id: p.id, slug: p.slug, title: p.title, category: p.category,
+    badge: p.badge, image: p.image, image_alt: p.image_alt ?? null,
+    price: p.price, numericPrice: p.numericPrice, oldPrice: p.oldPrice,
+    offer_price: p.offer_price ?? null,
+    is_featured: p.is_featured, is_special_offer: p.is_special_offer,
+    is_on_sale: p.is_on_sale, is_top_rated: p.is_top_rated,
+    sort_order: p.sort_order,
+  };
+}
+
 /** Public site URL (canonical, sitemap, OG). Set in production: NEXT_PUBLIC_SITE_URL */
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://printworks.lk";
 /** Laravel API origin. Production: point at your API host, e.g. https://api.printworks.lk */

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { ProductItem } from "@/lib/products-data";
+import type { ProductCardItem } from "@/lib/products-data";
 import { ChristmasProductCard } from "./ChristmasProductCard";
 import type { ChristmasVariant } from "./ChristmasFrame";
 import styles from "./Christmas.module.css";
@@ -12,7 +12,7 @@ const AUTO_MS = 3000;
  * Swipeable product row that advances one card at a time and pauses on hover, focus or touch.
  * When every card fits, the row is centred and the arrows and auto-slide are off.
  */
-export function ChristmasSlider({ products, variant = "festive" }: { products: ProductItem[]; variant?: ChristmasVariant }) {
+export function ChristmasSlider({ products, variant = "festive" }: { products: ProductCardItem[]; variant?: ChristmasVariant }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [paused, setPaused] = useState(false);
   const [overflowing, setOverflowing] = useState(false);

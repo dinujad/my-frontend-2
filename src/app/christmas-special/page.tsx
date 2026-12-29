@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getAllProducts } from "@/lib/products-data";
+import { getAllProducts, toProductCard } from "@/lib/products-data";
 import { CHRISTMAS_PATH, christmasProducts, getChristmasSeason } from "@/lib/christmas-season";
 import { ChristmasFrame } from "@/components/christmas/ChristmasFrame";
 import { ChristmasProductCard } from "@/components/christmas/ChristmasProductCard";
@@ -41,7 +41,7 @@ export default async function ChristmasSpecialPage() {
               </p>
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
                 {items.map((p) => (
-                  <ChristmasProductCard key={p.id} product={p} />
+                  <ChristmasProductCard key={p.id} product={toProductCard(p)} />
                 ))}
               </div>
             </>

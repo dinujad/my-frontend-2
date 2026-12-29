@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ProductItem } from "@/lib/products-data";
+import { toProductCard, type ProductItem } from "@/lib/products-data";
 import { CHRISTMAS_PATH, christmasProducts, type ChristmasSeason } from "@/lib/christmas-season";
 import { ChristmasFrame } from "./ChristmasFrame";
 import { ChristmasSlider } from "./ChristmasSlider";
@@ -54,7 +54,7 @@ export function ChristmasHomeSection({ season, products }: { season: ChristmasSe
             </div>
           }
         >
-          <ChristmasSlider products={items.slice(0, season.home_limit)} variant="home" />
+          <ChristmasSlider products={items.slice(0, season.home_limit).map(toProductCard)} variant="home" />
         </ChristmasFrame>
       </div>
     </section>

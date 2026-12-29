@@ -9,10 +9,10 @@ import Link from "next/link";
 import { dispatchProductHover } from "@/components/ai/aiChatCopy";
 import { catalogImageSrc, onCatalogImageError } from "@/lib/media-url";
 
-import { PRODUCT_IMAGE_PLACEHOLDER, type ProductItem } from "@/lib/products-data";
+import { PRODUCT_IMAGE_PLACEHOLDER, type ProductCardItem } from "@/lib/products-data";
 import { PayzyInstallment } from "@/components/payzy/PayzyInstallment";
 
-function ProductCard({ product }: { product: ProductItem }) {
+function ProductCard({ product }: { product: ProductCardItem }) {
     const oldPrice = product.numericPrice > 0 ? product.oldPrice : null;
 
     return (
@@ -67,7 +67,7 @@ function ProductCard({ product }: { product: ProductItem }) {
     );
 }
 
-export function BestSellers({ products = [] }: { products: ProductItem[] }) {
+export function BestSellers({ products = [] }: { products: ProductCardItem[] }) {
     // Slicing products safely for continuous marquees. We double the arrays in the JSX for seamless CSS scrolling.
     const midPoint = Math.ceil(products.length / 2);
     

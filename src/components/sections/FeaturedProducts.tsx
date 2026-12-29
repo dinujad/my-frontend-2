@@ -5,7 +5,7 @@ import Link from "next/link";
 import { dispatchProductHover } from "@/components/ai/aiChatCopy";
 import { catalogImageSrc, onCatalogImageError } from "@/lib/media-url";
 
-import { PRODUCT_IMAGE_PLACEHOLDER, type ProductItem } from "@/lib/products-data";
+import { PRODUCT_IMAGE_PLACEHOLDER, type ProductCardItem } from "@/lib/products-data";
 import { PayzyInstallment } from "@/components/payzy/PayzyInstallment";
 
 const tabs = ["Featured", "On Sale", "Top Rated"];
@@ -14,11 +14,11 @@ function formatLkr(amount: number): string {
   return `Rs. ${amount.toLocaleString("en-LK", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
-function byHomepageOrder(a: ProductItem, b: ProductItem): number {
+function byHomepageOrder(a: ProductCardItem, b: ProductCardItem): number {
   return (a.sort_order ?? 0) - (b.sort_order ?? 0) || a.id - b.id;
 }
 
-function specialOfferPrices(offer: ProductItem): { main: string; old?: string | null } {
+function specialOfferPrices(offer: ProductCardItem): { main: string; old?: string | null } {
   if (offer.numericPrice <= 0) return { main: "Price on request" };
   if (offer.offer_price && offer.offer_price > 0) {
     const main = formatLkr(offer.offer_price);
@@ -33,7 +33,7 @@ function specialOfferPrices(offer: ProductItem): { main: string; old?: string | 
   return { main: offer.price, old: offer.oldPrice };
 }
 
-export function FeaturedProducts({ products = [] }: { products: ProductItem[] }) {
+export function FeaturedProducts({ products = [] }: { products: ProductCardItem[] }) {
   const [activeTab, setActiveTab] = useState(tabs[0]);
   const [isAnimating, setIsAnimating] = useState(false);
 
@@ -42,7 +42,7 @@ export function FeaturedProducts({ products = [] }: { products: ProductItem[] })
   const topRated = products.filter((p) => p.is_top_rated).sort(byHomepageOrder).slice(0, 8);
   const specialOffers = products.filter((p) => p.is_special_offer).sort(byHomepageOrder).slice(0, 2);
 
-  const tabData: Record<string, ProductItem[]> = {
+  const tabData: Record<string, ProductCardItem[]> = {
     Featured: featured,
     "On Sale": onSale,
     "Top Rated": topRated,

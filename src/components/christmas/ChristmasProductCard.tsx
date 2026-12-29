@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { catalogImageSrc, onCatalogImageError } from "@/lib/media-url";
-import { PRODUCT_IMAGE_PLACEHOLDER, type ProductItem } from "@/lib/products-data";
+import { PRODUCT_IMAGE_PLACEHOLDER, type ProductCardItem } from "@/lib/products-data";
 import styles from "./Christmas.module.css";
 import type { ChristmasVariant } from "./ChristmasFrame";
 
@@ -11,7 +11,7 @@ export function ChristmasProductCard({
   className = "",
   variant = "festive",
 }: {
-  product: ProductItem;
+  product: ProductCardItem;
   className?: string;
   variant?: ChristmasVariant;
 }) {

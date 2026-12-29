@@ -7,7 +7,7 @@ import { getPromoBanners } from "@/lib/promo-banners";
 import { BestSellers } from "@/components/sections/BestSellers";
 import { HomeStaticSections } from "@/components/sections/HomeStaticSections";
 import { getClientLogos } from "@/lib/client-logos";
-import { getAllProducts } from "@/lib/products-data";
+import { getAllProducts, toProductCard } from "@/lib/products-data";
 import { HomePopup } from "@/components/home/HomePopup";
 import { GoogleReviews } from "@/components/sections/GoogleReviews";
 import { getGoogleReviews } from "@/lib/google-reviews";
@@ -86,6 +86,21 @@ export default async function HomePage() {
     getChristmasSeason(),
   ]);
 
+  // Task 16 (mobile CWV): the homepage sections are Client Components, so
+  // only the cards they actually render may cross to the browser, slimmed
+  // to card fields. Passing all 114 full products twice (Featured +
+  // BestSellers) serialised ~1.6MB into the HTML. Featured tabs show the
+  // top 8 per flag + 2 special offers; Best Sellers is labelled Top 20.
+  const byHomepageOrder = (a: (typeof products)[number], b: (typeof products)[number]) =>
+    (a.sort_order ?? 0) - (b.sort_order ?? 0) || a.id - b.id;
+  const featuredIds = new Set<number>();
+  for (const flag of ["is_featured", "is_on_sale", "is_top_rated"] as const) {
+    products.filter((p) => p[flag]).sort(byHomepageOrder).slice(0, 8).forEach((p) => featuredIds.add(p.id));
+  }
+  products.filter((p) => p.is_special_offer).sort(byHomepageOrder).slice(0, 2).forEach((p) => featuredIds.add(p.id));
+  const featuredCards = products.filter((p) => featuredIds.has(p.id)).map(toProductCard);
+  const bestSellerCards = products.slice(0, 20).map(toProductCard);
+
   return (
     <main className="min-h-screen bg-white">
       <script
@@ -128,8 +143,8 @@ export default async function HomePage() {
       </section>
       <PromotionalBanners banners={promoBanners} />
       <ChristmasHomeSection season={christmasSeason} products={products} />
-      <FeaturedProducts products={products} />
-      <BestSellers products={products} />
+      <FeaturedProducts products={featuredCards} />
+      <BestSellers products={bestSellerCards} />
       <HomeStaticSections />
       <OurClientsSection logos={clientLogos} />
       <HomePopup />
