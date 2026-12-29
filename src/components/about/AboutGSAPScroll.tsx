@@ -258,7 +258,7 @@ export function AboutGSAPScroll() {
 
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
-              <h4 className="font-bold text-gray-900">Who we serve</h4>
+              <h3 className="font-bold text-gray-900">Who we serve</h3>
               <p className="mt-2 text-sm leading-relaxed text-gray-600">
                 Retail • Corporate & SMEs • Events & Exhibitions • Hospitality & Restaurants • Education • NGOs •
                 Government & Public Sector • Creators & Agencies. Most of our work is bespoke—unique projects where
@@ -266,7 +266,7 @@ export function AboutGSAPScroll() {
               </p>
             </div>
             <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
-              <h4 className="font-bold text-gray-900">What we don&apos;t do</h4>
+              <h3 className="font-bold text-gray-900">What we don&apos;t do</h3>
               <p className="mt-2 text-sm leading-relaxed text-gray-600">
                 We don&apos;t take on FMCG product labelling, book & magazine printing, or bulk quantities of common
                 paper-based printing. We stay focused on customised, value-adding work where creativity and precision

@@ -113,7 +113,7 @@ function buildProductSchema(product: ProductItem): object | null {
     "@type": priceValue > 0 ? "Product" : "Service",
     "@id": `${productUrl}#product`,
     name: product.title,
-    description: product.description || product.short_description || product.title,
+    description: (product.seo_description || product.short_description || product.title).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 500),
     ...(imageUrl ? { image: imageUrl } : {}),
     ...(priceValue > 0 ? { sku: product.sku } : { provider: { "@type": "Organization", name: "Print Works.LK" }, areaServed: "Sri Lanka" }),
     ...(product.category ? { category: product.category } : {}),

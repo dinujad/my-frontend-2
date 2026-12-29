@@ -44,7 +44,7 @@ export function PromotionalBanners({ banners }: Props) {
                 </div>
 
                 <div className="relative z-20 flex w-[58%] flex-col justify-center pl-2 sm:w-[55%]">
-                  <h3 className="text-[11px] font-medium uppercase leading-[1.25] tracking-wide text-gray-500 sm:text-[13px]">
+                  <h2 className="text-[11px] font-medium uppercase leading-[1.25] tracking-wide text-gray-500 sm:text-[13px]">
                     {banner.title}
 
                     {!banner.has_discount && banner.bold_text && (
@@ -68,7 +68,7 @@ export function PromotionalBanners({ banners }: Props) {
                         {banner.post_text}
                       </>
                     )}
-                  </h3>
+                  </h2>
 
                   <div className="mt-2.5 flex h-8 items-center sm:mt-3">
                     {banner.has_discount && banner.discount_number ? (
